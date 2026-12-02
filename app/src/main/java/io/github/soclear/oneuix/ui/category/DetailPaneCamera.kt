@@ -12,6 +12,7 @@ import androidx.compose.ui.res.vectorResource
 import io.github.soclear.oneuix.R
 import io.github.soclear.oneuix.common.Package
 import io.github.soclear.oneuix.common.Preference
+import io.github.soclear.oneuix.common.Preference.Camera.MenuFeature
 import io.github.soclear.oneuix.ui.SettingViewModel
 import io.github.soclear.oneuix.ui.component.ForceStopApp
 import io.github.soclear.oneuix.ui.component.SwitchItem
@@ -28,15 +29,35 @@ fun DetailPaneCamera(
             .verticalScroll(rememberScrollState())
     ) {
         ForceStopApp(Package.CAMERA)
+        val icon = ImageVector.vectorResource(id = R.drawable.camera)
         SwitchItem(
-            icon = ImageVector.vectorResource(id = R.drawable.camera),
+            icon = icon,
             title = stringResource(id = R.string.supportAllCameraMenu_title),
-            summary = stringResource(id = R.string.supportAllCameraMenu_summary),
-            checked = uiState.supportAllCameraMenu,
+            checked = uiState.menuFeatures.size == MenuFeature.entries.size,
             onCheckedChange = { onEvent(CameraEvent.SupportAllCameraMenu(it)) }
         )
+        for (feature in MenuFeature.entries) {
+            val title = when (feature) {
+                MenuFeature.SUPPORT_SHUTTER_SOUND_MENU -> R.string.supportCameraShutterSoundMenu_title
+                MenuFeature.SUPPORT_AUTO_HDR_MENU -> R.string.supportCameraAutoHdrMenu_title
+                MenuFeature.SUPPORT_LOG_VIDEO -> R.string.supportCameraLogVideo_title
+                MenuFeature.SUPPORT_FRONT_LOG_VIDEO -> R.string.supportCameraFrontLogVideo_title
+                MenuFeature.SUPPORT_MOTION_PHOTO_CAPTURE_MODE -> R.string.supportCameraMotionPhoto_title
+                MenuFeature.SUPPORT_MOTION_PHOTO_BEFORE_AND_AFTER_AS_DEFAULT_CAPTURE_MODE ->
+                    R.string.supportCameraMotionPhotoBeforeAndAfter_title
+                MenuFeature.SUPPORT_FRAME_WATERMARK -> R.string.supportCameraFrameWatermark_title
+                MenuFeature.SUPPORT_WATERMARK_FONT_SAMSUNG_SHARP_SANS ->
+                    R.string.supportCameraWatermarkFont_title
+            }
+            SwitchItem(
+                icon = icon,
+                title = stringResource(id = title),
+                checked = feature in uiState.menuFeatures,
+                onCheckedChange = { onEvent(CameraEvent.SetMenuFeature(feature, it)) }
+            )
+        }
         SwitchItem(
-            icon = ImageVector.vectorResource(id = R.drawable.camera),
+            icon = icon,
             title = stringResource(id = R.string.disableCameraTemperatureCheck_title),
             checked = uiState.disableCameraTemperatureCheck,
             onCheckedChange = { onEvent(CameraEvent.DisableCameraTemperatureCheck(it)) }
@@ -48,6 +69,8 @@ sealed interface CameraEvent {
     @JvmInline
     value class SupportAllCameraMenu(val value: Boolean) : CameraEvent
 
+    data class SetMenuFeature(val feature: MenuFeature, val enabled: Boolean) : CameraEvent
+
     @JvmInline
     value class DisableCameraTemperatureCheck(val value: Boolean) : CameraEvent
 }
@@ -58,7 +81,16 @@ fun SettingViewModel.onCameraEvent(event: CameraEvent) {
             is CameraEvent.SupportAllCameraMenu -> {
                 preference.copy(
                     camera = preference.camera.copy(
-                        supportAllCameraMenu = event.value
+                        menuFeatures = if (event.value) MenuFeature.entries.toSet() else emptySet()
+                    )
+                )
+            }
+
+            is CameraEvent.SetMenuFeature -> {
+                val features = preference.camera.menuFeatures
+                preference.copy(
+                    camera = preference.camera.copy(
+                        menuFeatures = if (event.enabled) features + event.feature else features - event.feature
                     )
                 )
             }

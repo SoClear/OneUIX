@@ -197,7 +197,19 @@ data class Preference(
     data class Camera(
         val supportAllCameraMenu: Boolean = true,
         val disableCameraTemperatureCheck: Boolean = false,
-    )
+        val menuFeatures: Set<MenuFeature> = if (supportAllCameraMenu) MenuFeature.entries.toSet() else emptySet(),
+    ) {
+        enum class MenuFeature {
+            SUPPORT_SHUTTER_SOUND_MENU,
+            SUPPORT_AUTO_HDR_MENU,
+            SUPPORT_LOG_VIDEO,
+            SUPPORT_FRONT_LOG_VIDEO,
+            SUPPORT_MOTION_PHOTO_CAPTURE_MODE,
+            SUPPORT_MOTION_PHOTO_BEFORE_AND_AFTER_AS_DEFAULT_CAPTURE_MODE,
+            SUPPORT_FRAME_WATERMARK,
+            SUPPORT_WATERMARK_FONT_SAMSUNG_SHARP_SANS,
+        }
+    }
 
     @Serializable
     data class Other(

@@ -95,7 +95,14 @@
     <string name="simOperator_reference">Справочник кодов стран и операторов (МСЭ)</string>
     <string name="blockGalaxyStoreAds_summary">Удаление рекламы на заставке, рекомендаций, всплывающих окон и ограничений по возрасту при установке</string>
     <string name="supportAllCameraMenu_title">Показать все меню камеры</string>
-    <string name="supportAllCameraMenu_summary">Звук затвора, Auto HDR, Log, Рамка-водяной знак</string>
+    <string name="supportCameraShutterSoundMenu_title">Меню звука затвора</string>
+    <string name="supportCameraAutoHdrMenu_title">Меню автоматического HDR</string>
+    <string name="supportCameraLogVideo_title">Видео Log</string>
+    <string name="supportCameraFrontLogVideo_title">Видео Log на фронтальной камере</string>
+    <string name="supportCameraMotionPhoto_title">Режим съёмки «Живое фото»</string>
+    <string name="supportCameraMotionPhotoBeforeAndAfter_title">Запись до и после спуска по умолчанию для живых фото</string>
+    <string name="supportCameraFrameWatermark_title">Водяной знак с рамкой</string>
+    <string name="supportCameraWatermarkFont_title">Шрифт Samsung Sharp Sans для водяного знака</string>
     <string name="disableCameraTemperatureCheck_title">Отключить проверку температуры камеры</string>
     <string name="disableScreenshotCaptureSound_title">Отключить звук скриншота</string>
     <string name="disableNotificationGrouping_title">Отключить группировку уведомлений</string>

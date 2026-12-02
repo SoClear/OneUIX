@@ -72,10 +72,7 @@ class Main : XposedModule() {
             }
 
             Package.CAMERA -> {
-                Camera.setBooleanFeature(
-                    supportAllMenu = preference.camera.supportAllCameraMenu,
-                    disableTemperatureCheck = preference.camera.disableCameraTemperatureCheck
-                )
+                Camera.setBooleanFeature(preference.camera)
             }
 
             Package.DIALER -> {

@@ -95,7 +95,14 @@
     <string name="simOperator_reference">查询国家和运营商代码（ITU）</string>
     <string name="blockGalaxyStoreAds_summary">去除开屏广告、推荐广告和推荐弹窗，去除安装年龄限制弹窗</string>
     <string name="supportAllCameraMenu_title">显示相机的所有菜单</string>
-    <string name="supportAllCameraMenu_summary">快门音、自动 HDR、Log、边框叠加水印</string>
+    <string name="supportCameraShutterSoundMenu_title">快门音菜单</string>
+    <string name="supportCameraAutoHdrMenu_title">自动 HDR 菜单</string>
+    <string name="supportCameraLogVideo_title">Log 视频</string>
+    <string name="supportCameraFrontLogVideo_title">前置相机 Log 视频</string>
+    <string name="supportCameraMotionPhoto_title">动态照片拍摄模式</string>
+    <string name="supportCameraMotionPhotoBeforeAndAfter_title">动态照片默认拍摄快门前后画面</string>
+    <string name="supportCameraFrameWatermark_title">边框叠加水印</string>
+    <string name="supportCameraWatermarkFont_title">Samsung Sharp Sans 水印字体</string>
     <string name="disableCameraTemperatureCheck_title">禁用相机过热检查</string>
     <string name="disableScreenshotCaptureSound_title">禁用截图声音</string>
     <string name="disableNotificationGrouping_title">禁用通知分组</string>

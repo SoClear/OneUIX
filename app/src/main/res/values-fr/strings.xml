@@ -95,7 +95,14 @@
     <string name="simOperator_reference">Consulter les codes de pays et opérateurs (UIT)</string>
     <string name="blockGalaxyStoreAds_summary">Bloque les pubs au démarrage, les recommandations et les pop-ups de limite d\'âge</string>
     <string name="supportAllCameraMenu_title">Afficher tous les menus de l\'appareil photo</string>
-    <string name="supportAllCameraMenu_summary">Son de l\'obturateur, Auto HDR, Log, Filigrane avec cadre</string>
+    <string name="supportCameraShutterSoundMenu_title">Menu du son de l’obturateur</string>
+    <string name="supportCameraAutoHdrMenu_title">Menu HDR automatique</string>
+    <string name="supportCameraLogVideo_title">Vidéo Log</string>
+    <string name="supportCameraFrontLogVideo_title">Vidéo Log avec la caméra avant</string>
+    <string name="supportCameraMotionPhoto_title">Mode de capture Photo avec mouvement</string>
+    <string name="supportCameraMotionPhotoBeforeAndAfter_title">Capture avant et après par défaut pour les photos avec mouvement</string>
+    <string name="supportCameraFrameWatermark_title">Filigrane avec cadre</string>
+    <string name="supportCameraWatermarkFont_title">Police Samsung Sharp Sans pour le filigrane</string>
     <string name="disableCameraTemperatureCheck_title">Désactiver la vérification de surchauffe de l\'appareil photo</string>
     <string name="disableScreenshotCaptureSound_title">Désactiver le son des captures d\'écran</string>
     <string name="disableNotificationGrouping_title">Désactiver le regroupement des notifications</string>

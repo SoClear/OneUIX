@@ -95,7 +95,14 @@
     <string name="simOperator_reference">Look up country and operator codes (ITU)</string>
     <string name="blockGalaxyStoreAds_summary">Remove splash screen ads, recommended ads/pop-ups, and installation age restriction pop-ups</string>
     <string name="supportAllCameraMenu_title">Show all camera menus</string>
-    <string name="supportAllCameraMenu_summary">Shutter sound, Auto HDR, Log, Frame watermark</string>
+    <string name="supportCameraShutterSoundMenu_title">Shutter sound menu</string>
+    <string name="supportCameraAutoHdrMenu_title">Auto HDR menu</string>
+    <string name="supportCameraLogVideo_title">Log video</string>
+    <string name="supportCameraFrontLogVideo_title">Front camera Log video</string>
+    <string name="supportCameraMotionPhoto_title">Motion Photo capture mode</string>
+    <string name="supportCameraMotionPhotoBeforeAndAfter_title">Before-and-after capture by default for Motion Photo</string>
+    <string name="supportCameraFrameWatermark_title">Frame watermark</string>
+    <string name="supportCameraWatermarkFont_title">Samsung Sharp Sans watermark font</string>
     <string name="disableCameraTemperatureCheck_title">Disable camera temperature check</string>
     <string name="disableScreenshotCaptureSound_title">Disable screenshot sound</string>
     <string name="disableNotificationGrouping_title">Disable notification grouping</string>

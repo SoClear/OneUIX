@@ -1,10 +1,13 @@
 package io.github.soclear.oneuix.hook
 
 import android.content.Context
+import android.util.Log
 import io.github.libxposed.api.XposedInterface
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
 import io.github.soclear.oneuix.common.Package
+import io.github.soclear.oneuix.common.Preference
+import io.github.soclear.oneuix.common.Preference.Camera.MenuFeature
 import io.github.soclear.oneuix.hook.util.HookConfig
 import io.github.soclear.oneuix.hook.util.afterAttach
 import io.github.soclear.oneuix.hook.util.getHookConfig
@@ -17,42 +20,50 @@ import org.luckypray.dexkit.wrap.DexClass
 import org.luckypray.dexkit.wrap.DexField
 import org.luckypray.dexkit.wrap.DexMethod
 import java.io.File
+import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Modifier
 import java.util.EnumMap
 
 object Camera {
     private const val HOOK_CONFIG_FILE_NAME = "camera_hook_config.json"
+    private const val SUPPORT_THERMISTOR_TEMPERATURE = "SUPPORT_THERMISTOR_TEMPERATURE"
 
     context(xposedModule: XposedModule, param: XposedModuleInterface.PackageReadyParam)
-    fun setBooleanFeature(
-        supportAllMenu: Boolean = true,
-        disableTemperatureCheck: Boolean = false,
-    ) {
+    fun setBooleanFeature(preference: Preference.Camera) {
         if (param.packageName != Package.CAMERA) {
             return
         }
+        val overrides = buildMap {
+            for (feature in preference.menuFeatures) {
+                put(feature.name, true)
+            }
+            if (preference.disableCameraTemperatureCheck) {
+                put(SUPPORT_THERMISTOR_TEMPERATURE, false)
+            }
+        }
         afterAttach {
+            xlog("Camera flags: versionCode=$longVersionCode, requested=$overrides", priority = Log.INFO)
+            if (overrides.isEmpty()) return@afterAttach
+
             val file = File(filesDir, HOOK_CONFIG_FILE_NAME)
             val hookConfig = getHookConfig(file) { getHookConfigFromDexKit() }
-            if (hookConfig != null) {
-                setBooleanFeature(hookConfig, supportAllMenu, disableTemperatureCheck)
+            if (hookConfig == null) {
+                xlog("Camera flags: feature hook not found", priority = Log.WARN)
+                return@afterAttach
             }
+            setBooleanFeature(hookConfig, overrides)
         }
     }
 
     context(xposedModule: XposedModule)
     private fun Context.setBooleanFeature(
         hookConfig: CameraHookConfig,
-        supportAllMenu: Boolean = true,
-        disableTemperatureCheck: Boolean = false,
+        overrides: Map<String, Boolean>,
     ) {
-        if (!supportAllMenu && !disableTemperatureCheck) {
-            return
-        }
         val enumValueOfMethod = DexMethod(hookConfig.booleanFeatureEnumValueOfMethod)
             .getMethodInstance(classLoader)
         val supportShutterSoundMenuEnum = enumValueOfMethod(
-            null, BooleanFeatureEnum.SUPPORT_SHUTTER_SOUND_MENU.name
+            null, MenuFeature.SUPPORT_SHUTTER_SOUND_MENU.name
         )
 
         fun getBooleanFeatureMap(thisObject: Any): Any =
@@ -84,37 +95,19 @@ object Camera {
             try {
                 @Suppress("UNCHECKED_CAST")
                 val booleanFeatureMap = getBooleanFeatureMap(chain.thisObject) as MutableMap<Any, Boolean>
-                if (supportAllMenu) {
-                    val allMenuEnums = listOf(
-                        BooleanFeatureEnum.SUPPORT_SHUTTER_SOUND_MENU,
-                        BooleanFeatureEnum.SUPPORT_AUTO_HDR_MENU,
-                        BooleanFeatureEnum.SUPPORT_LOG_VIDEO,
-                        BooleanFeatureEnum.SUPPORT_FRONT_LOG_VIDEO,
-                        BooleanFeatureEnum.SUPPORT_MOTION_PHOTO_CAPTURE_MODE,
-                        BooleanFeatureEnum.SUPPORT_MOTION_PHOTO_BEFORE_AND_AFTER_AS_DEFAULT_CAPTURE_MODE,
-                        BooleanFeatureEnum.SUPPORT_FRAME_WATERMARK,
-                        BooleanFeatureEnum.SUPPORT_WATERMARK_FONT_SAMSUNG_SHARP_SANS
-                    )
-                    for (myEnum in allMenuEnums) {
-                        val enum = try {
-                            enumValueOfMethod(null, myEnum.name)
-                        } catch (_: Throwable) {
-                            continue
-                        }
-
-                        booleanFeatureMap[enum] = true
+                val changes = overrides.entries.joinToString("\n") { (name, enabled) ->
+                    val feature = try {
+                        enumValueOfMethod(null, name)
+                    } catch (e: InvocationTargetException) {
+                        if (e.cause !is IllegalArgumentException) throw e
+                        return@joinToString "$name: not present in camera APK"
                     }
+                    val original = booleanFeatureMap.put(feature, enabled)
+                    "$name: $original -> $enabled"
                 }
-                if (disableTemperatureCheck) {
-                    val supportThermistorTemperatureEnum = try {
-                        enumValueOfMethod(null, BooleanFeatureEnum.SUPPORT_THERMISTOR_TEMPERATURE.name)
-                    } catch (_: Throwable) { null }
-                    if (supportThermistorTemperatureEnum != null) {
-                        booleanFeatureMap[supportThermistorTemperatureEnum] = false
-                    }
-                }
+                xlog("Camera flags: applied overrides\n$changes", priority = Log.INFO)
             } catch (t: Throwable) {
-                xlog(t)
+                xlog("Camera flags: failed to apply overrides", t)
             }
             result
         }
@@ -132,7 +125,7 @@ object Camera {
                 xposedModule.hook(method).intercept(interceptor)
             }
         } catch (t: Throwable) {
-            xlog(t)
+            xlog("Camera flags: failed to install feature hook", t)
         }
     }
 
@@ -144,18 +137,6 @@ object Camera {
         val booleanFeatureMapField: String?,
         val booleanFeatureEnumValueOfMethod: String,
     ) : HookConfig
-
-    private enum class BooleanFeatureEnum {
-        SUPPORT_SHUTTER_SOUND_MENU,
-        SUPPORT_AUTO_HDR_MENU,
-        SUPPORT_THERMISTOR_TEMPERATURE,
-        SUPPORT_LOG_VIDEO,
-        SUPPORT_FRONT_LOG_VIDEO,
-        SUPPORT_MOTION_PHOTO_CAPTURE_MODE,
-        SUPPORT_MOTION_PHOTO_BEFORE_AND_AFTER_AS_DEFAULT_CAPTURE_MODE,
-        SUPPORT_FRAME_WATERMARK,
-        SUPPORT_WATERMARK_FONT_SAMSUNG_SHARP_SANS,
-    }
 
     private fun Context.getHookConfigFromDexKit(): CameraHookConfig? {
         System.loadLibrary("dexkit")
@@ -194,8 +175,8 @@ object Camera {
                     modifiers = Modifier.PUBLIC or Modifier.FINAL
                     superClass = "java.lang.Enum"
                     usingStrings(
-                        BooleanFeatureEnum.SUPPORT_SHUTTER_SOUND_MENU.name,
-                        BooleanFeatureEnum.SUPPORT_AUTO_HDR_MENU.name,
+                        MenuFeature.SUPPORT_SHUTTER_SOUND_MENU.name,
+                        MenuFeature.SUPPORT_AUTO_HDR_MENU.name,
                     )
                 }
             }.findMethod {

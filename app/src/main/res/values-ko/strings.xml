@@ -95,7 +95,14 @@
     <string name="simOperator_reference">국가 및 통신사 코드 조회 (ITU)</string>
     <string name="blockGalaxyStoreAds_summary">시작 화면(스플래시) 광고, 추천 광고/팝업, 설치 시 연령 제한 팝업을 제거합니다</string>
     <string name="supportAllCameraMenu_title">카메라 모든 메뉴 표시</string>
-    <string name="supportAllCameraMenu_summary">셔터음, 자동 HDR, Log 촬영, 프레임 워터마크</string>
+    <string name="supportCameraShutterSoundMenu_title">셔터음 메뉴</string>
+    <string name="supportCameraAutoHdrMenu_title">자동 HDR 메뉴</string>
+    <string name="supportCameraLogVideo_title">Log 동영상</string>
+    <string name="supportCameraFrontLogVideo_title">전면 카메라 Log 동영상</string>
+    <string name="supportCameraMotionPhoto_title">모션 포토 촬영 모드</string>
+    <string name="supportCameraMotionPhotoBeforeAndAfter_title">모션 포토의 기본 모드를 촬영 전후로 설정</string>
+    <string name="supportCameraFrameWatermark_title">프레임 워터마크</string>
+    <string name="supportCameraWatermarkFont_title">Samsung Sharp Sans 워터마크 글꼴</string>
     <string name="disableCameraTemperatureCheck_title">카메라 온도 체크 비활성화</string>
     <string name="disableScreenshotCaptureSound_title">스크린샷 캡처음 비활성화</string>
     <string name="disableNotificationGrouping_title">알림 그룹화 비활성화</string>
