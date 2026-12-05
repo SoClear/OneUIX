@@ -263,4 +263,9 @@
     <string name="allowLowBatteryFlashlight_summary">Allow use down to 1% without automatic shutoff due to low battery. Thermal protection is retained</string>
     <string name="fixMyFilesNetworkStorage_title">Fix My Files network storage redirect</string>
     <string name="fixMyFilesNetworkStorage_summary">For the international My Files on a China ROM: stop Network storage from jumping to the Galaxy Store update page. Keeps the cached latest version equal to the installed version</string>
+    <string name="honeyPlayCpu">Show CPU and GPU settings</string>
+    <string name="honeyPlayCpuSupport">Enable the Game Optimizing Service scope (GOS 4.3.00.38) and restart the service and Game Booster+.</string>
+    <string name="honeyPlayCategory">Show game category settings</string>
+    <string name="honeyPlayFastForward">Show Game Intro Fast-Forward</string>
+    <string name="honeyPlaySupport">For Game Booster+ 2.0.00.29. Requires support from the game service.</string>
 </resources>

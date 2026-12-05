@@ -120,6 +120,17 @@ class Main : XposedModule() {
                 }
             }
 
+            Package.GAME_OPTIMIZING_SERVICE -> {
+                if (preference.other.showHoneyPlayCpuSettings) {
+                    HoneyPlayPlus.restoreCpuSettings()
+                }
+            }
+
+            Package.HONEY_PLAY_PLUS -> HoneyPlayPlus.restoreMenus(
+                category = preference.other.showHoneyPlayGameCategory,
+                fastForward = preference.other.showHoneyPlayIntroFastForward,
+            )
+
             Package.HEALTH_MONITOR -> {
                 if (preference.other.bypassHealthMonitorCountryCheck) {
                     HealthMonitor.bypassCountryCheck()

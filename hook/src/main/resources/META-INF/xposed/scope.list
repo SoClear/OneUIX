@@ -15,6 +15,8 @@ com.samsung.android.mdecservice
 com.samsung.android.messaging
 com.samsung.android.service.airviewdictionary
 com.samsung.android.shealthmonitor
+com.samsung.android.game.gos
+com.samsung.android.game.honeyplayplus
 com.samsung.android.sm_cn
 com.samsung.android.themecenter
 com.samsung.android.video

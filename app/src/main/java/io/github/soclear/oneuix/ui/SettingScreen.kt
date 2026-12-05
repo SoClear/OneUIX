@@ -31,6 +31,7 @@ import io.github.soclear.oneuix.ui.category.DetailPaneGalaxyStore
 import io.github.soclear.oneuix.ui.category.DetailPaneMyFiles
 import io.github.soclear.oneuix.ui.category.DetailPaneGallery
 import io.github.soclear.oneuix.ui.category.DetailPaneSamsungHealth
+import io.github.soclear.oneuix.ui.category.DetailPaneHoneyPlayPlus
 import io.github.soclear.oneuix.ui.category.DetailPaneHealthMonitor
 import io.github.soclear.oneuix.ui.category.DetailPaneLauncher
 import io.github.soclear.oneuix.ui.category.DetailPaneMessaging
@@ -220,6 +221,19 @@ fun SettingScreen(viewModel: SettingViewModel, modifier: Modifier = Modifier) {
                         Category.Health -> DetailPaneSamsungHealth(
                             uiState = preference.other,
                             onEvent = viewModel::onSamsungHealthEvent
+                        )
+
+                        Category.HoneyPlayPlus -> DetailPaneHoneyPlayPlus(
+                            uiState = preference.other,
+                            onCategoryChange = { enabled ->
+                                viewModel.updateData { it.copy(other = it.other.copy(showHoneyPlayGameCategory = enabled)) }
+                            },
+                            onCpuSettingsChange = { enabled ->
+                                viewModel.updateData { it.copy(other = it.other.copy(showHoneyPlayCpuSettings = enabled)) }
+                            },
+                            onFastForwardChange = { enabled ->
+                                viewModel.updateData { it.copy(other = it.other.copy(showHoneyPlayIntroFastForward = enabled)) }
+                            }
                         )
 
                         Category.HealthMonitor -> DetailPaneHealthMonitor(
