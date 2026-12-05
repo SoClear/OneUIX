@@ -16,6 +16,7 @@ enum class Category(val packageName: String) {
     GalaxyStore(Package.STORE),
     Health(Package.HEALTH),
     HealthMonitor(Package.HEALTH_MONITOR),
+    HoneyPlayPlus(Package.HONEY_PLAY_PLUS),
     Launcher(Package.LAUNCHER),
     Messaging(Package.MESSAGING),
     MyFiles(Package.MY_FILES),
