@@ -24,7 +24,7 @@ data class Preference(
         val disableScreenWakeOnPowerUnplugged: Boolean = false,
         val disableLowBatteryDimming: Boolean = false,
         val disableFlagSecure: Boolean = false,
-                val removeAasaInstallRestriction: Boolean = false,
+        val removeAasaInstallRestriction: Boolean = false,
     )
 
     @Serializable
@@ -39,9 +39,17 @@ data class Preference(
         data class StatusBar(
             val networkSpeed: NetWorkSpeed = NetWorkSpeed(),
             val modifyStatusBarLeftPadding: Boolean = false,
-            val statusBarLeftPaddingDp: Float = 0f,
+            val statusBarLeftPaddingDp: Float? = null,
             val modifyStatusBarRightPadding: Boolean = false,
-            val statusBarRightPaddingDp: Float = 0f,
+            val statusBarRightPaddingDp: Float? = null,
+            val modifyInnerStatusBarLeftPadding: Boolean = false,
+            val innerStatusBarLeftPaddingDp: Float? = null,
+            val modifyInnerStatusBarRightPadding: Boolean = false,
+            val innerStatusBarRightPaddingDp: Float? = null,
+            val modifyStatusIconEndPadding: Boolean = false,
+            val statusIconEndPaddingDp: Float? = null,
+            val modifyRightClockStartMargin: Boolean = false,
+            val rightClockStartMarginDp: Float? = null,
             val alignStatusBarContentToTop: Boolean = false,
             val setBatteryIconWidthScale: Boolean = false,
             val batteryIconWidthScale: Float = 1f,
