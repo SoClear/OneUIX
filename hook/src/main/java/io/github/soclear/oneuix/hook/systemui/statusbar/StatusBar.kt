@@ -52,6 +52,16 @@ object StatusBar {
     fun setStatusBarPaddingDp(left: Float?, right: Float?) {
         if (left == null && right == null) return
 
+        // The initial garden model already contains two zeros, even when the
+        // inflated status bar still has padding from its layout resources.
+        afterAttachTry(left == 0f && right == 0f) {
+            val gardener = classLoader.loadClass(
+                "com.android.systemui.statusbar.phone.PhoneStatusBarViewController\$gardener\$1"
+            )
+            val needsUpdate = gardener.declaredMethods.single { it.name == "needToUpdatePaddings" }
+            xposedModule.hook(needsUpdate).intercept { true }
+        }
+
         // Tablets without a display cutout use a separate padding implementation.
         for (variant in listOf("CenterCutout", "NoCutout", "SidelingCenterCutout")) {
             afterAttachTry {
