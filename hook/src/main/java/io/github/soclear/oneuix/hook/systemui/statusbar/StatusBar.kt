@@ -49,23 +49,25 @@ object StatusBar {
     }
 
     context(xposedModule: XposedModule)
-    fun setStatusBarPaddingDp(left: Float?, right: Float?) = afterAttachTry(left != null || right != null) {
-        val clazz =
-            classLoader.loadClass("com.android.systemui.statusbar.phone.IndicatorGardenAlgorithmCenterCutout")
-        if (left != null) {
-            val method = clazz.getDeclaredMethod("calculateLeftPadding")
-            xposedModule.hook(method).intercept { chain ->
-                val inputProperties = chain.thisObject.reflect["inputProperties"]
-                val density = inputProperties?.reflect?.get("density") as? Float ?: 1f
-                (left * density).roundToInt()
-            }
-        }
-        if (right != null) {
-            val method = clazz.getDeclaredMethod("calculateRightPadding")
-            xposedModule.hook(method).intercept { chain ->
-                val inputProperties = chain.thisObject.reflect["inputProperties"]
-                val density = inputProperties?.reflect?.get("density") as? Float ?: 1f
-                (right * density).roundToInt()
+    fun setStatusBarPaddingDp(left: Float?, right: Float?) {
+        if (left == null && right == null) return
+
+        // Tablets without a display cutout use a separate padding implementation.
+        for (variant in listOf("CenterCutout", "NoCutout", "SidelingCenterCutout")) {
+            afterAttachTry {
+                val clazz = classLoader.loadClass(
+                    "com.android.systemui.statusbar.phone.IndicatorGardenAlgorithm$variant"
+                )
+                fun hookPadding(methodName: String, dp: Float) {
+                    xposedModule.hook(clazz.getDeclaredMethod(methodName)).intercept { chain ->
+                        val inputProperties = chain.thisObject.reflect["inputProperties"]
+                        val density = inputProperties?.reflect?.get("density") as? Float
+                            ?: resources.displayMetrics.density
+                        (dp * density).roundToInt()
+                    }
+                }
+                if (left != null) hookPadding("calculateLeftPadding", left)
+                if (right != null) hookPadding("calculateRightPadding", right)
             }
         }
     }
