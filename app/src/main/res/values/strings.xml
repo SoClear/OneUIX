@@ -205,6 +205,8 @@
     <string name="allowAllRotation_summary">Enable 180° rotation on phones (normally only available on tablets)</string>
     <string name="liftFcmNetworkLimit_title">Lift FCM network limit</string>
     <string name="liftFcmNetworkLimit_summary">Remove the China (including Hong Kong) firmware restriction that throttles GMS/FCM push network access</string>
+    <string name="disableSafeMediaVolume_title">Disable safe media volume</string>
+    <string name="disableSafeMediaVolume_summary">Prevent automatic volume reduction on Bluetooth reconnection and skip the high-volume prompt. High volume can damage your hearing.</string>
     <string name="disableScreenWakeOnPowerUnplugged_title">Keep screen off when unplugged</string>
     <string name="disableWritingToolkit_title">Disable Writing Toolkit</string>
     <string name="disableWritingToolkit_summary">Add the selected apps to the module scope and restart them to remove Samsung Writing Toolkit from their text selection menus</string>

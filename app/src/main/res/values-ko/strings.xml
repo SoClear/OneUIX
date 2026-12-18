@@ -205,6 +205,8 @@
     <string name="allowAllRotation_summary">스마트폰에서 180도 회전을 허용합니다 (일반적으로 태블릿에서만 지원)</string>
     <string name="liftFcmNetworkLimit_title">FCM 네트워크 제한 해제</string>
     <string name="liftFcmNetworkLimit_summary">중국(홍콩 포함) 펌웨어에서 GMS/FCM 푸시 네트워크 연결을 제한하는 정책을 제거합니다</string>
+    <string name="disableSafeMediaVolume_title">미디어 음량 보호 해제</string>
+    <string name="disableSafeMediaVolume_summary">블루투스 재연결 시 음량이 자동으로 낮아지지 않으며 음량을 높일 때 확인을 요청하지 않습니다. 높은 음량은 청력을 손상시킬 수 있습니다.</string>
     <string name="disableScreenWakeOnPowerUnplugged_title">충전기 분리 시 화면 켜짐 방지</string>
     <string name="disableWritingToolkit_title">글쓰기 도구 비활성화</string>
     <string name="disableWritingToolkit_summary">선택한 앱을 모듈 적용 범위에 추가하고 다시 시작하면 텍스트 선택 메뉴에서 Samsung 글쓰기 도구가 제거됩니다</string>

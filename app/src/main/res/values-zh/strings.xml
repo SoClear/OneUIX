@@ -205,6 +205,8 @@
     <string name="allowAllRotation_summary">在手机上启用 180° 旋转（通常仅平板可用）</string>
     <string name="liftFcmNetworkLimit_title">解除 FCM 网络限制</string>
     <string name="liftFcmNetworkLimit_summary">解除国行（包含港版）固件对 GMS/FCM 推送的网络限制</string>
+    <string name="disableSafeMediaVolume_title">禁用安全音量保护</string>
+    <string name="disableSafeMediaVolume_summary">蓝牙重连时不再自动降至安全音量，调高音量时无需确认。高音量可能损伤听力。</string>
     <string name="disableScreenWakeOnPowerUnplugged_title">拔出充电器时不亮屏</string>
     <string name="disableWritingToolkit_title">禁用写作工具包</string>
     <string name="disableWritingToolkit_summary">将所选应用加入模块作用域并重启应用，从其文本选择菜单中移除三星写作工具包</string>

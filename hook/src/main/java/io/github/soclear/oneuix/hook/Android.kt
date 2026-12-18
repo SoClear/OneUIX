@@ -2,6 +2,7 @@ package io.github.soclear.oneuix.hook
 
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
+import android.os.Build
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
 import io.github.soclear.oneuix.hook.util.reflect
@@ -160,7 +161,37 @@ object Android {
             xlog(t)
         }
     }
-        context(xposedModule: XposedModule, param: XposedModuleInterface.SystemServerStartingParam)
+
+    context(xposedModule: XposedModule, param: XposedModuleInterface.SystemServerStartingParam)
+    fun disableSafeMediaVolume() {
+        try {
+            val helper = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                param.classLoader.loadClass("com.android.server.audio.SoundDoseHelper")
+            } else {
+                param.classLoader.loadClass("com.android.server.audio.AudioService")
+            }
+            // 三星在蓝牙重连时单独检查蓝牙状态。仅修改内存，不覆盖系统保存的状态。
+            val states = helper.declaredFields.filter {
+                it.name == "mSafeMediaVolumeState" || it.name == "mSafeMediaVolumeStateForBlueTooth"
+            }.onEach { it.isAccessible = true }
+
+            helper.declaredConstructors.forEach { constructor ->
+                xposedModule.hook(constructor).intercept { chain ->
+                    val result = chain.proceed()
+                    states.forEach { it.setInt(chain.thisObject, 1) } // SAFE_MEDIA_VOLUME_DISABLED
+                    result
+                }
+            }
+
+            helper.declaredMethods
+                .filter { it.name == "updateSafeMediaVolume_l" || it.name == "onConfigureSafeVolume" }
+                .forEach { xposedModule.hook(it).intercept { null } }
+        } catch (t: Throwable) {
+            xlog(t)
+        }
+    }
+
+    context(xposedModule: XposedModule, param: XposedModuleInterface.SystemServerStartingParam)
     fun removeAasaInstallRestriction() {
         try {
             param.classLoader

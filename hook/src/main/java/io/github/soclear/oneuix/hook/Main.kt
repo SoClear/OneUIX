@@ -620,8 +620,13 @@ class Main : XposedModule() {
         if (preference.android.disableFlagSecure) {
             DisableFlagSecure.hookSystemServer(classLoader)
         }
-            if (preference.android.removeAasaInstallRestriction) {
+
+        if (preference.android.removeAasaInstallRestriction) {
             Android.removeAasaInstallRestriction()
+        }
+
+        if (preference.android.disableSafeMediaVolume) {
+            Android.disableSafeMediaVolume()
         }
     }
 }

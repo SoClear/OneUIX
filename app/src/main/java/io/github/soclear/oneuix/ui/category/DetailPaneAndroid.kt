@@ -159,6 +159,13 @@ fun DetailPaneAndroid(
             checked = uiState.removeAasaInstallRestriction,
             onCheckedChange = { onEvent(AndroidEvent.RemoveAasaInstallRestriction(it)) }
         )
+        SwitchItem(
+            icon = ImageVector.vectorResource(id = R.drawable.music_note),
+            title = stringResource(id = R.string.disableSafeMediaVolume_title),
+            summary = stringResource(id = R.string.disableSafeMediaVolume_summary),
+            checked = uiState.disableSafeMediaVolume,
+            onCheckedChange = { onEvent(AndroidEvent.DisableSafeMediaVolume(it)) }
+        )
     }
 }
 sealed interface AndroidEvent {
@@ -194,6 +201,9 @@ sealed interface AndroidEvent {
 
     @JvmInline
     value class RemoveAasaInstallRestriction(val value: Boolean) : AndroidEvent
+
+    @JvmInline
+    value class DisableSafeMediaVolume(val value: Boolean) : AndroidEvent
 }
 fun SettingViewModel.onAndroidEvent(event: AndroidEvent) {
     updateData { preference ->
@@ -281,6 +291,14 @@ fun SettingViewModel.onAndroidEvent(event: AndroidEvent) {
                 preference.copy(
                     android = preference.android.copy(
                         removeAasaInstallRestriction = event.value
+                    )
+                )
+            }
+
+            is AndroidEvent.DisableSafeMediaVolume -> {
+                preference.copy(
+                    android = preference.android.copy(
+                        disableSafeMediaVolume = event.value
                     )
                 )
             }

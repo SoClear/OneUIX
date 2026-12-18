@@ -205,6 +205,8 @@
     <string name="allowAllRotation_summary">Включить поворот на 180° на телефонах (обычно доступно только на планшетах)</string>
     <string name="liftFcmNetworkLimit_title">Снять ограничение сети FCM</string>
     <string name="liftFcmNetworkLimit_summary">Убрать ограничение прошивки Китая (включая Гонконг), блокирующее сетевой доступ push GMS/FCM</string>
+    <string name="disableSafeMediaVolume_title">Отключить защиту от высокой громкости</string>
+    <string name="disableSafeMediaVolume_summary">Не снижать громкость при повторном подключении по Bluetooth и не запрашивать подтверждение при её повышении. Высокая громкость может повредить слух.</string>
     <string name="disableScreenWakeOnPowerUnplugged_title">Не включать экран при отключении зарядки</string>
     <string name="disableWritingToolkit_title">Отключить инструменты для письма</string>
     <string name="disableWritingToolkit_summary">Добавьте выбранные приложения в область действия модуля и перезапустите их, чтобы убрать инструменты для письма Samsung из меню выделения текста</string>
