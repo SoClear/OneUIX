@@ -185,6 +185,22 @@ object QS {
                         ViewGroup::class.java
                     )
                     xposedModule.hook(inflateViewsMethod).intercept(hideBarCallback)
+
+                    @SuppressLint("DiscouragedApi")
+                    val barId = resources.getIdentifier("brightness_media_device_bar", "id", Package.SYSTEMUI)
+                    val setBarsToPanel = classLoader.loadClass("com.android.systemui.qs.QSPanelHost")
+                        .getDeclaredMethod("setBarsToPanel", List::class.java)
+                    xposedModule.hook(setBarsToPanel).intercept { chain ->
+                        for (row in chain.args[0] as List<*>) {
+                            if (row !is LinearLayout || row.childCount != 1) continue
+                            val bar = row.getChildAt(0)
+                            if (bar.id != barId) continue
+                            // Let the lone slider card take the whole landscape row.
+                            row.weightSum = 0f
+                            (bar.layoutParams as LinearLayout.LayoutParams).marginEnd = 0
+                        }
+                        chain.proceed()
+                    }
                 } catch (t: Throwable) {
                     xlog(t)
                 }
@@ -336,6 +352,42 @@ object QS {
                 xlog(t)
             }
         }
+
+    context(xposedModule: XposedModule)
+    fun expandQsSlidersInLandscape() = afterAttachTry(ONE_UI_VERSION >= 80500) {
+        val qs = "com.android.systemui.samsung.quicksetting"
+        val groupClass = classLoader.loadClass("$qs.domain.model.GroupSpannable")
+        val placeTiles = classLoader.loadClass("$qs.ui.base.reorder.TilePackingKt")
+            .declaredMethods.single { it.name == "placeTiles" }
+
+        fun Any.tileType() = reflect["gridTileItem"]?.reflect?.call("getType")
+
+        fun widenSliders(group: Any, extraColumns: Int) {
+            for (item in group.reflect["spannableList"] as List<*>) {
+                if (item == null) continue
+                if (groupClass.isInstance(item)) {
+                    // One UI 9 groups each slider with its own shortcut.
+                    widenSliders(item, extraColumns)
+                } else when (item.tileType()) {
+                    "BrightBarWithTile", "VolumeBarWithTile", "BrightBar", "VolumeBar" ->
+                        item.reflect["spanWidth"] = (item.reflect["spanWidth"] as Int) + extraColumns
+                }
+            }
+        }
+
+        xposedModule.hook(placeTiles).intercept { chain ->
+            val items = chain.args[1] as List<*>
+            // Only arrangeLandscapeTiles creates this group of copied slider items.
+            val group = items.firstOrNull {
+                it != null && groupClass.isInstance(it) && it.reflect["id"] == "GroupKey"
+            } ?: return@intercept chain.proceed()
+            if (items.none { it != null && !groupClass.isInstance(it) && it.tileType() == "MediaPlayer" }) {
+                val columns = chain.args[0] as Int
+                widenSliders(group, columns - (group.reflect.call("getSpanWidth") as Int))
+            }
+            chain.proceed()
+        }
+    }
 
     context(xposedModule: XposedModule)
     fun alwaysExpandQsTileChunk() =

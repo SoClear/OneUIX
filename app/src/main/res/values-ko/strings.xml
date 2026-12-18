@@ -58,6 +58,8 @@
     <string name="sim_slot_1">SIM 1</string>
     <string name="sim_slot_2">SIM 2</string>
     <string name="sim_slot_both">SIM 1 및 SIM 2</string>
+    <string name="expandQsSlidersInLandscape_title">가로 모드에서 밝기 및 음량 슬라이더를 전체 너비로 표시</string>
+    <string name="expandQsSlidersInLandscape_summary">빠른 설정창에서 미디어 플레이어를 제거하면 적용됩니다</string>
     <string name="hideQsBarNearbyDevicesAndDeviceControl_title">빠른 설정창에서 \'기기 제어\' 및 \'미디어 출력\' 바 숨기기</string>
     <string name="hideQsBarMediaPlayer_title">빠른 설정창에서 미디어 플레이어 바 숨기기</string>
     <string name="hideQsBarSecurityFooter_title">빠른 설정창에서 보안 하단 바 숨기기</string>

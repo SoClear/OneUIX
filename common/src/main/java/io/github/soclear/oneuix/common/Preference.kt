@@ -129,6 +129,7 @@ data class Preference(
             val hideAudioEraserBanner: Boolean = false,
             val turnOn5gQsTile: Boolean = false,
             val hideQsBarMediaPlayer: Boolean = false,
+            val expandQsSlidersInLandscape: Boolean = false,
             val hideQsBarNearbyDevicesAndDeviceControl: Boolean = false,
             val hideQsBarSecurityFooter: Boolean = false,
             val hideQsBarDataUsage: Boolean = false,

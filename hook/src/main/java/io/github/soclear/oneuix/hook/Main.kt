@@ -441,6 +441,10 @@ class Main : XposedModule() {
                     QS.hideQsBar(qsBarSet)
                 }
 
+                if (preference.systemUI.qs.expandQsSlidersInLandscape) {
+                    QS.expandQsSlidersInLandscape()
+                }
+
                 if (preference.systemUI.qs.alwaysExpandQsTileChunk) {
                     QS.alwaysExpandQsTileChunk()
                 }

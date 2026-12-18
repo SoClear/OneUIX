@@ -58,6 +58,8 @@
     <string name="sim_slot_1">SIM 1</string>
     <string name="sim_slot_2">SIM 2</string>
     <string name="sim_slot_both">SIM 1 and SIM 2</string>
+    <string name="expandQsSlidersInLandscape_title">Full-width brightness and volume sliders in landscape</string>
+    <string name="expandQsSlidersInLandscape_summary">Takes effect when the media player is removed from Quick Settings</string>
     <string name="hideQsBarNearbyDevicesAndDeviceControl_title">Hide Nearby Devices and Device Control bar in QS panel</string>
     <string name="hideQsBarMediaPlayer_title">Hide Media Player bar in QS panel</string>
     <string name="hideQsBarSecurityFooter_title">Hide Security footer bar in QS panel</string>

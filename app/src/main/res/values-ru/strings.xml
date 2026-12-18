@@ -58,6 +58,8 @@
     <string name="sim_slot_1">SIM 1</string>
     <string name="sim_slot_2">SIM 2</string>
     <string name="sim_slot_both">SIM 1 и SIM 2</string>
+    <string name="expandQsSlidersInLandscape_title">Ползунки яркости и громкости на всю ширину в альбомной ориентации</string>
+    <string name="expandQsSlidersInLandscape_summary">Действует после удаления медиаплеера с панели быстрых настроек</string>
     <string name="hideQsBarNearbyDevicesAndDeviceControl_title">Скрыть кнопки «Устройства поблизости» и «Упр. устройством»</string>
     <string name="hideQsBarMediaPlayer_title">Скрыть медиаплеер в панели быстрых настроек</string>
     <string name="hideQsBarSecurityFooter_title">Скрыть панель безопасности в быстрых настройках</string>

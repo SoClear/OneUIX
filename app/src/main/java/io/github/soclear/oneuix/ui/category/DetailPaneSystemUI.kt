@@ -639,6 +639,16 @@ fun DetailPaneSystemUI(
                         onEvent(SystemUIEvent.QS.HideQsBarMediaPlayer(it))
                     }
                 )
+            } else {
+                SwitchItem(
+                    icon = ImageVector.vectorResource(id = R.drawable.expand),
+                    title = stringResource(id = R.string.expandQsSlidersInLandscape_title),
+                    summary = stringResource(id = R.string.expandQsSlidersInLandscape_summary),
+                    checked = uiState.qs.expandQsSlidersInLandscape,
+                    onCheckedChange = {
+                        onEvent(SystemUIEvent.QS.ExpandQsSlidersInLandscape(it))
+                    }
+                )
             }
             if (ONE_UI_VERSION < 80500) {
                 SwitchItem(
@@ -1152,6 +1162,9 @@ sealed interface SystemUIEvent {
         value class HideQsBarMediaPlayer(val value: Boolean) : QS
 
         @JvmInline
+        value class ExpandQsSlidersInLandscape(val value: Boolean) : QS
+
+        @JvmInline
         value class HideQsBarNearbyDevicesAndDeviceControl(val value: Boolean) : QS
 
         @JvmInline
@@ -1646,6 +1659,16 @@ private fun SettingViewModel.onQSEvent(event: SystemUIEvent.QS) {
                     systemUI = preference.systemUI.copy(
                         qs = preference.systemUI.qs.copy(
                             hideQsBarMediaPlayer = event.value
+                        )
+                    )
+                )
+            }
+
+            is SystemUIEvent.QS.ExpandQsSlidersInLandscape -> {
+                preference.copy(
+                    systemUI = preference.systemUI.copy(
+                        qs = preference.systemUI.qs.copy(
+                            expandQsSlidersInLandscape = event.value
                         )
                     )
                 )
