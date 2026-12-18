@@ -547,6 +547,14 @@ fun DetailPaneSystemUI(
             onCheckedChange = { onEvent(SystemUIEvent.StatusBar.AlignContentToTop(it)) }
         )
 
+        SwitchItem(
+            icon = ImageVector.vectorResource(id = R.drawable.padding),
+            title = stringResource(R.string.reverseStatusBarLayout_title),
+            summary = stringResource(R.string.reverseStatusBarLayout_summary),
+            checked = uiState.statusBar.reverseStatusBarLayout,
+            onCheckedChange = { onEvent(SystemUIEvent.StatusBar.ReverseLayout(it)) }
+        )
+
         DividerText(R.string.qs)
         if (ONE_UI_VERSION >= 80000) {
             val tileCounts = listOf(0, 7, 8, 9)
@@ -1046,6 +1054,9 @@ sealed interface SystemUIEvent {
         value class AlignContentToTop(val value: Boolean) : StatusBar
 
         @JvmInline
+        value class ReverseLayout(val value: Boolean) : StatusBar
+
+        @JvmInline
         value class ModifyStatusBarLeftPadding(val value: Boolean) : StatusBar
 
         @JvmInline
@@ -1275,6 +1286,14 @@ private fun SettingViewModel.onStatusBarEvent(event: SystemUIEvent.StatusBar) {
                 systemUI = preference.systemUI.copy(
                     statusBar = preference.systemUI.statusBar.copy(
                         alignStatusBarContentToTop = event.value
+                    )
+                )
+            )
+
+            is SystemUIEvent.StatusBar.ReverseLayout -> preference.copy(
+                systemUI = preference.systemUI.copy(
+                    statusBar = preference.systemUI.statusBar.copy(
+                        reverseStatusBarLayout = event.value
                     )
                 )
             )

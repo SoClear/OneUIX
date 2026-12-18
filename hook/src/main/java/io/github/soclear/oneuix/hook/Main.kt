@@ -305,6 +305,10 @@ class Main : XposedModule() {
                     StatusBar.alignContentToTop()
                 }
 
+                if (preference.systemUI.statusBar.reverseStatusBarLayout) {
+                    StatusBar.reverseLayout()
+                }
+
                 if (preference.systemUI.other.hideLockscreenEmergencyButton) {
                     SystemUIOther.hideLockscreenEmergencyButton()
                 }

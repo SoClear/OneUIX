@@ -23,6 +23,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import io.github.libxposed.api.XposedInterface
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
 import io.github.soclear.oneuix.common.ONE_UI_VERSION
@@ -52,6 +53,28 @@ object StatusBar {
                 params?.topMargin = 0
             }
             result
+        }
+    }
+
+    context(xposedModule: XposedModule)
+    fun reverseLayout() = afterAttachTry {
+        val reverse = XposedInterface.Hooker { chain ->
+            val result = chain.proceed()
+            val view = chain.thisObject as View
+            val isRtl = view.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            view.layoutDirection = if (isRtl) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+            result
+        }
+        for (name in listOf("PhoneStatusBarView", "KeyguardStatusBarView")) {
+            val clazz = classLoader.loadClass("com.android.systemui.statusbar.phone.$name")
+            xposedModule.hook(clazz.getDeclaredMethod("onFinishInflate")).intercept(reverse)
+            xposedModule.hook(clazz.getDeclaredMethod("onConfigurationChanged", Configuration::class.java)).intercept(reverse)
+        }
+
+        // Samsung calculates cutout clearance from the system direction, not the view direction.
+        val properties = classLoader.loadClass("com.android.systemui.statusbar.phone.IndicatorGardenInputProperties")
+        xposedModule.hook(properties.getDeclaredMethod("isRTL")).intercept { chain ->
+            !(chain.proceed() as Boolean)
         }
     }
 

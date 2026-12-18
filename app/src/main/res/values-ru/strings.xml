@@ -248,6 +248,8 @@
     <string name="nfc_delete">Удалить</string>
     <string name="alignStatusBarContentToTop_title">Выровнять содержимое строки состояния по верхнему краю</string>
     <string name="alignStatusBarContentToTop_summary">Только в портретном режиме. Высота строки состояния и отступы приложений сохраняются.</string>
+    <string name="reverseStatusBarLayout_title">Обратный порядок значков в строке состояния</string>
+    <string name="reverseStatusBarLayout_summary">Поменять местами значки уведомлений и системные индикаторы (заряд батареи, уровень сигнала и др.)</string>
     <string name="hideLockscreenEmergencyButton_title">Скрыть кнопку экстренного вызова на экране блокировки</string>
     <string name="hideLockscreenEmergencyButton_summary">Удаляет ярлык экстренного вызова с экрана разблокировки, затрудняя доступ к экстренному набору.</string>
     <string name="deferFaceUnlockUntilSwipe_title">Разблокировка лицом после свайпа</string>

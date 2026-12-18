@@ -248,6 +248,8 @@
     <string name="nfc_delete">삭제</string>
     <string name="alignStatusBarContentToTop_title">상태바 내용을 맨 위에 정렬</string>
     <string name="alignStatusBarContentToTop_summary">세로 모드에서만 적용됩니다. 상태바 높이와 앱의 상단 여백은 유지됩니다.</string>
+    <string name="reverseStatusBarLayout_title">상태바 좌우 반전</string>
+    <string name="reverseStatusBarLayout_summary">알림 아이콘과 배터리, 신호 등 시스템 아이콘의 위치를 서로 바꿉니다.</string>
     <string name="hideLockscreenEmergencyButton_title">잠금 화면 긴급 전화 버튼 숨기기</string>
     <string name="hideLockscreenEmergencyButton_summary">잠금 해제 화면의 긴급 전화 바로가기를 제거하여 긴급 전화 접근이 어려워집니다.</string>
     <string name="deferFaceUnlockUntilSwipe_title">스와이프 후 얼굴 잠금 해제</string>
