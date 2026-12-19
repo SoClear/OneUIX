@@ -175,8 +175,12 @@ object Android {
                 it.name == "mSafeMediaVolumeState" || it.name == "mSafeMediaVolumeStateForBlueTooth"
             }.onEach { it.isAccessible = true }
 
-            helper.declaredConstructors.forEach { constructor ->
-                xposedModule.hook(constructor).intercept { chain ->
+            // 部分 One UI 8.5 固件将构造逻辑内联到 AudioService$Lifecycle，两个状态赋值后才调用 initCsd。
+            val initializers = helper.declaredConstructors.toList().ifEmpty {
+                listOf(helper.getDeclaredMethod("initCsd"))
+            }
+            initializers.forEach { initializer ->
+                xposedModule.hook(initializer).intercept { chain ->
                     val result = chain.proceed()
                     states.forEach { it.setInt(chain.thisObject, 1) } // SAFE_MEDIA_VOLUME_DISABLED
                     result
