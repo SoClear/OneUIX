@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">One UI X</string>
     <string name="xposed_description">Extension pour Samsung One UI</string>
-    <string name="module_disabled_tip">Veuillez activer ce module dans LSPosed</string>
     <string name="confirm">Confirmer</string>
     <string name="other">Autre</string>
     <string name="notification">Notification</string>
@@ -78,6 +77,8 @@
     <string name="openCalendarWhenTappingDate_title">Ouvrir le calendrier en appuyant sur la date (Paramètres rapides)</string>
     <string name="openClockWhenTappingTime_title">Ouvrir l\'horloge en appuyant sur l\'heure (Paramètres rapides)</string>
     <string name="setStatusBarMaxNotificationIcons_title">Modifier le nombre maximum d\'icônes de notification (Barre d\'état)</string>
+    <string name="showColoredNotificationIcons_title">Afficher les icônes de notification en couleur</string>
+    <string name="showColoredNotificationIcons_summary">Utilise les icônes des applications dans la barre d\'état.</string>
     <string name="setQsClockMonospaced_title">Police à espacement fixe pour l\'heure des paramètres rapides</string>
     <string name="showWiFiLinkSpeed_title">Afficher la vitesse de connexion actuelle dans la liste Wi-Fi</string>
     <string name="showWiFiLinkSpeed_summary">Format : Tx,Rx, en Mbps</string>
@@ -89,8 +90,9 @@
     <string name="hideGalaxyStoreBenefits_title">Masquer l’onglet Avantages</string>
     <string name="blockGalaxyStoreAds_title">Bloquer les publicités du Galaxy Store</string>
     <string name="galaxyStoreRegion_title">Opérateur SIM du Galaxy Store (MCC+MNC)</string>
-    <string name="galaxyStoreRegion_summary">Saisissez 5 ou 6 chiffres en conservant les zéros initiaux, puis appuyez sur Confirmer pour enregistrer. Laissez vide pour ne rien modifier. Redémarrez Galaxy Store pour appliquer.</string>
-    <string name="galaxyStoreRegion_reference">Consulter les codes de pays et opérateurs (UIT)</string>
+    <string name="themeStoreRegion_title">Opérateur SIM de Galaxy Themes (MCC+MNC)</string>
+    <string name="simOperator_summary">Saisissez 5 ou 6 chiffres en conservant les zéros initiaux, puis appuyez sur Confirmer pour enregistrer. Laissez vide pour ne rien modifier. Redémarrez la boutique pour appliquer.</string>
+    <string name="simOperator_reference">Consulter les codes de pays et opérateurs (UIT)</string>
     <string name="blockGalaxyStoreAds_summary">Bloque les pubs au démarrage, les recommandations et les pop-ups de limite d\'âge</string>
     <string name="supportAllCameraMenu_title">Afficher tous les menus de l\'appareil photo</string>
     <string name="supportAllCameraMenu_summary">Son de l\'obturateur, Auto HDR, Log, Filigrane avec cadre</string>
@@ -131,6 +133,7 @@
     <string name="supportAnyFont_title">Prendre en charge n\'importe quelle police</string>
     <string name="setWeatherProviderCN_title">Définir la source météo sur China Weather</string>
     <string name="supportVoiceCallRecording_title">Prendre en charge l\'enregistrement des appels</string>
+    <string name="supportVoiceCallRecording_summary">Et élimine l\'annonce obligatoire d\'enregistrement entendue par les deux parties</string>
     <string name="preferRecordingButton_title">Afficher le bouton \"Enregistrer\" au lieu de \"Ajouter un appel\"</string>
     <string name="showMoreBatteryInfo_title">Afficher plus d\'informations sur la batterie</string>
     <string name="showMoreBatteryInfo_summary">Paramètres -> À propos du téléphone -> Informations sur la batterie</string>
@@ -209,9 +212,8 @@
     <string name="hideScreenshotDetection_title">Masquer les captures aux applications</string>
     <string name="hideScreenshotDetection_summary">Ajoutez les applications sélectionnées à la portée du module et redémarrez-les. Bloque les rappels de capture et les changements reconnus comme captures. Les captures restent visibles et les autres notifications de photos sont conservées</string>
     <string name="openLiveWallpaperChooser_title">Ouvrir le sélecteur de fonds d’écran animés</string>
-    <string name="openLiveWallpaperChooser_summary">Ouvre directement le sélecteur système de fonds d’écran animés. Utile lorsque Fond d’écran et styles n’a pas d’entrée « Fonds d’écran animés », comme sur les ROM chinoises</string>
     <string name="disableFlagSecure_summary">Autoriser les captures et enregistrements d\'écran dans les fenêtres sécurisées</string>
-        <string name="removeAasaInstallRestriction_title">Supprimer la restriction d\'installation AASA</string>
+    <string name="removeAasaInstallRestriction_title">Supprimer la restriction d\'installation AASA</string>
     <string name="removeAasaInstallRestriction_summary">Contourner la restriction d\'installation d\'AASA pour certaines applications système</string>
     <string name="backup_config">Sauvegarder la config</string>
     <string name="restore_config">Restaurer la config</string>
@@ -258,9 +260,11 @@
     <string name="networkSpeedRefreshInterval_title">Intervalle de rafraîchissement</string>
     <string name="networkSpeedPaddingEnd_title">Espacement avec la prochaine icône</string>
     <string name="disableLowBatteryDimming_title">Désactiver la baisse de luminosité à batterie faible</string>
-    <string name="disableLowBatteryDimming_summary">Conserver la luminosité actuelle à 5 % de batterie ou moins</string>
+    <string name="disableLowBatteryDimming_summary" formatted="false">Conserver la luminosité actuelle à 5 % de batterie ou moins</string>
     <string name="allowLowBatteryFlashlight_title">Autoriser la lampe torche à batterie faible</string>
-    <string name="allowLowBatteryFlashlight_summary">Utilisable jusqu’à 1 % sans extinction automatique due à la batterie faible. La protection thermique est conservée</string>
+    <string name="allowLowBatteryFlashlight_summary" formatted="false">Utilisable jusqu’à 1 % sans extinction automatique due à la batterie faible. La protection thermique est conservée</string>
     <string name="fixMyFilesNetworkStorage_title">Corriger la redirection du stockage réseau dans Mes fichiers</string>
     <string name="fixMyFilesNetworkStorage_summary">Pour la version internationale de Mes fichiers sur une ROM chinoise : empêche le stockage réseau de rediriger vers la page de mise à jour du Galaxy Store. La dernière version en cache est alignée sur la version installée</string>
+    <string name="force_stop_app">Forcer l\'arrêt de %1$s</string>
+    <string name="force_stop_success">%1$s arrêté de force</string>
 </resources>

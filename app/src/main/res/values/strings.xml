@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">One UI X</string>
     <string name="xposed_description">Samsung One UI Extension</string>
-    <string name="module_disabled_tip">Please enable this module in LSPosed</string>
     <string name="confirm">Confirm</string>
     <string name="other">Other</string>
     <string name="notification">Notification</string>
@@ -78,6 +77,8 @@
     <string name="openCalendarWhenTappingDate_title">Open Calendar when tapping the date in QS panel</string>
     <string name="openClockWhenTappingTime_title">Open Clock when tapping the time in QS panel</string>
     <string name="setStatusBarMaxNotificationIcons_title">Modify maximum number of notification icons in status bar</string>
+    <string name="showColoredNotificationIcons_title">Show colored notification icons</string>
+    <string name="showColoredNotificationIcons_summary">Use app icons in the status bar.</string>
     <string name="setQsClockMonospaced_title">Set Quick Settings clock to monospaced font</string>
     <string name="showWiFiLinkSpeed_title">Show current link speed in Wi-Fi list</string>
     <string name="showWiFiLinkSpeed_summary">Format is Tx, Rx in Mbps</string>
@@ -89,8 +90,9 @@
     <string name="hideGalaxyStoreBenefits_title">Hide Benefits tab</string>
     <string name="blockGalaxyStoreAds_title">Remove ads in Galaxy Store</string>
     <string name="galaxyStoreRegion_title">Galaxy Store SIM operator (MCC+MNC)</string>
-    <string name="galaxyStoreRegion_summary">Enter 5 or 6 digits, keeping leading zeros, then tap Confirm to save. Leave blank for no modification. Restart Galaxy Store to apply.</string>
-    <string name="galaxyStoreRegion_reference">Look up country and operator codes (ITU)</string>
+    <string name="themeStoreRegion_title">Galaxy Themes SIM operator (MCC+MNC)</string>
+    <string name="simOperator_summary">Enter 5 or 6 digits, keeping leading zeros, then tap Confirm to save. Leave blank for no modification. Restart the store to apply.</string>
+    <string name="simOperator_reference">Look up country and operator codes (ITU)</string>
     <string name="blockGalaxyStoreAds_summary">Remove splash screen ads, recommended ads/pop-ups, and installation age restriction pop-ups</string>
     <string name="supportAllCameraMenu_title">Show all camera menus</string>
     <string name="supportAllCameraMenu_summary">Shutter sound, Auto HDR, Log, Frame watermark</string>
@@ -131,6 +133,7 @@
     <string name="supportAnyFont_title">Support any font</string>
     <string name="setWeatherProviderCN_title">Set weather provider to China Weather</string>
     <string name="supportVoiceCallRecording_title">Support call recording</string>
+    <string name="supportVoiceCallRecording_summary">And eliminate the forced call recording announcement heard by both parties</string>
     <string name="preferRecordingButton_title">Show \'Record\' button instead of \'Add call\' button on call screen</string>
     <string name="showMoreBatteryInfo_title">Show more battery info</string>
     <string name="showMoreBatteryInfo_summary">Settings -> About phone -> Battery information</string>
@@ -211,7 +214,6 @@
     <string name="hideScreenshotDetection_title">Hide screenshots from apps</string>
     <string name="hideScreenshotDetection_summary">Add the selected apps to the module scope and restart them. Block screenshot callbacks and recognized screenshot change notifications. Screenshots remain visible in photo pickers; other photo notifications are preserved</string>
     <string name="openLiveWallpaperChooser_title">Open live wallpaper picker</string>
-    <string name="openLiveWallpaperChooser_summary">Opens the system live wallpaper picker directly. Useful when Wallpaper and style has no Live wallpapers entry, as on China ROMs</string>
     <string name="disableFlagSecure_summary">Allow screenshots and screen recording in secure windows</string>
     <string name="backup_config">Back up config</string>
     <string name="restore_config">Restore config</string>
@@ -258,9 +260,11 @@
     <string name="networkSpeedRefreshInterval_title">Refresh interval</string>
     <string name="networkSpeedPaddingEnd_title">Spacing to the next icon</string>
     <string name="disableLowBatteryDimming_title">Disable low-battery screen dimming</string>
-    <string name="disableLowBatteryDimming_summary">Keep the current brightness at 5% battery or below</string>
+    <string name="disableLowBatteryDimming_summary" formatted="false">Keep the current brightness at 5% battery or below</string>
     <string name="allowLowBatteryFlashlight_title">Allow flashlight at low battery</string>
-    <string name="allowLowBatteryFlashlight_summary">Allow use down to 1% without automatic shutoff due to low battery. Thermal protection is retained</string>
+    <string name="allowLowBatteryFlashlight_summary" formatted="false">Allow use down to 1% without automatic shutoff due to low battery. Thermal protection is retained</string>
     <string name="fixMyFilesNetworkStorage_title">Fix My Files network storage redirect</string>
     <string name="fixMyFilesNetworkStorage_summary">For the international My Files on a China ROM: stop Network storage from jumping to the Galaxy Store update page. Keeps the cached latest version equal to the installed version</string>
+    <string name="force_stop_app">Force stop %1$s</string>
+    <string name="force_stop_success">Force stopped %1$s</string>
 </resources>

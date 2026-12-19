@@ -12,9 +12,9 @@ import io.github.soclear.oneuix.hook.systemui.Notification
 import io.github.soclear.oneuix.hook.systemui.QS
 import io.github.soclear.oneuix.hook.systemui.statusbar.StatusBar
 import io.github.soclear.oneuix.hook.systemui.statusbar.NetWorkSpeed
-import io.github.soclear.oneuix.hook.systemui.powermenu.PowerMenu
+import io.github.soclear.oneuix.hook.systemui.PowerMenu
 import io.github.soclear.oneuix.hook.util.PreferenceProvider
-import io.github.soclear.oneuix.hook.util.addAssetPath
+import io.github.soclear.oneuix.hook.util.setSimOperator
 import io.github.soclear.oneuix.hook.systemui.Other as SystemUIOther
 
 class Main : XposedModule() {
@@ -259,7 +259,7 @@ class Main : XposedModule() {
                     preference.other.hideGalaxyStoreBenefits,
                 )
                 if (preference.other.setGalaxyStoreSimOperator) {
-                    GalaxyStore.setRegion(preference.other.galaxyStoreSimOperator)
+                    setSimOperator(preference.other.galaxyStoreSimOperator)
                 }
                 if (preference.other.blockGalaxyStoreAds) {
                     GalaxyStore.blockGalaxyStoreAds()
@@ -370,6 +370,10 @@ class Main : XposedModule() {
                 if (preference.systemUI.statusBar.modifyStatusBarMaxNotificationIcons) {
                     val max = preference.systemUI.statusBar.statusBarMaxNotificationIcons
                     StatusBar.setStatusBarMaxNotificationIcons(max)
+                }
+
+                if (preference.systemUI.statusBar.showColoredNotificationIcons) {
+                    StatusBar.showColoredNotificationIcons()
                 }
 
                 if (preference.systemUI.statusBar.setCustomCarrierName) {
@@ -501,7 +505,6 @@ class Main : XposedModule() {
                     )
                 }
                 if (preference.systemUI.other.customPowerMenu) {
-                    addAssetPath(moduleApplicationInfo.sourceDir)
                     PowerMenu.hookPowerMenuActions(
                         preference.systemUI.other.powerMenuActions,
                     )
@@ -536,6 +539,12 @@ class Main : XposedModule() {
             Package.THEME_CENTER -> {
                 if (preference.other.setThemeTrialNeverExpired) {
                     ThemeCenter.setTrialNeverExpired()
+                }
+            }
+
+            Package.THEME_STORE -> {
+                if (preference.other.setThemeStoreSimOperator) {
+                    setSimOperator(preference.other.themeStoreSimOperator)
                 }
             }
 

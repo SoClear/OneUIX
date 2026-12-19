@@ -28,6 +28,7 @@ import io.github.soclear.oneuix.hook.util.TraditionalChineseCalendar
 import io.github.soclear.oneuix.hook.util.afterAttachTry
 import io.github.soclear.oneuix.hook.util.reflect
 import io.github.soclear.oneuix.hook.util.xlog
+import java.util.Locale
 import java.util.function.DoubleSupplier
 import kotlin.math.roundToInt
 
@@ -818,28 +819,25 @@ object QS {
             xlog(t)
         }
 
-        // Compose QS header
-        if (openCalendar) {
-            runCatching {
-                classLoader.loadClass("com.android.systemui.statusbar.policy.QSShortenDate")
-            }.getOrNull()?.declaredConstructors?.forEach { constructor ->
+        fun hookHeaderViewClick(className: String, listener: View.OnClickListener) {
+            val viewClass = runCatching {
+                classLoader.loadClass("com.android.systemui.statusbar.policy.$className")
+            }.getOrNull() ?: return
+            viewClass.declaredConstructors.forEach { constructor ->
                 xposedModule.hook(constructor).intercept { chain ->
                     val result = chain.proceed()
-                    (chain.thisObject as? View)?.setOnClickListener(calendarClickListener)
+                    (chain.thisObject as View).setOnClickListener(listener)
                     result
                 }
             }
         }
+
+        if (openCalendar) {
+            hookHeaderViewClick("QSShortenDate", calendarClickListener)
+            hookHeaderViewClick("QSShortenDatePanelView", calendarClickListener)
+        }
         if (openClock) {
-            runCatching {
-                classLoader.loadClass("com.android.systemui.statusbar.policy.QSClockPanelView")
-            }.getOrNull()?.declaredConstructors?.forEach { constructor ->
-                xposedModule.hook(constructor).intercept { chain ->
-                    val result = chain.proceed()
-                    (chain.thisObject as? View)?.setOnClickListener(clockClickListener)
-                    result
-                }
-            }
+            hookHeaderViewClick("QSClockPanelView", clockClickListener)
         }
     }
 
@@ -861,7 +859,7 @@ object QS {
                     val progress = volumeSeekBar?.reflect?.get("progress") as? Int ?: 0
                     textView = TextView(sliderParent.context).apply {
                         setTextColor(Color.WHITE)
-                        text = progress.toString()
+                        text = "%d".format(Locale.getDefault(), progress)
                     }
                     val layoutParams = FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.WRAP_CONTENT,
@@ -893,7 +891,7 @@ object QS {
         )
         xposedModule.hook(onProgressChangedMethod).intercept { chain ->
             val result = chain.proceed()
-            textView?.text = chain.args[1].toString()
+            textView?.text = "%d".format(Locale.getDefault(), chain.args[1])
             result
         }
     }

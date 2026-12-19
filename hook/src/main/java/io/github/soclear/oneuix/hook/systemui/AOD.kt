@@ -1,7 +1,6 @@
 package io.github.soclear.oneuix.hook.systemui
 
 import android.annotation.SuppressLint
-import android.graphics.Canvas
 import android.os.Build
 import android.provider.Settings
 import android.view.View
@@ -9,7 +8,6 @@ import android.view.ViewGroup
 import io.github.libxposed.api.XposedInterface
 import io.github.libxposed.api.XposedModule
 import io.github.soclear.oneuix.hook.util.afterAttachTry
-import io.github.soclear.oneuix.hook.util.currentApplication
 import io.github.soclear.oneuix.hook.util.reflect
 import io.github.soclear.oneuix.hook.util.xlog
 
@@ -17,20 +15,29 @@ import io.github.soclear.oneuix.hook.util.xlog
 object AOD {
     context(xposedModule: XposedModule)
     fun wallpaperOnly() = afterAttachTry {
-        var hiddenView: View? = null
-        xposedModule.hook(ViewGroup::class.java.getDeclaredMethod("dispatchDraw", Canvas::class.java))
-            .intercept { chain ->
-                if (chain.thisObject === hiddenView) null else chain.proceed()
-            }
+        val hiddenViews = mutableMapOf<View, Float>()
+        val scrimViewClass = classLoader.loadClass("com.android.systemui.scrim.ScrimView")
+        val lightRevealScrimClass = classLoader.loadClass("com.android.systemui.statusbar.LightRevealScrim")
         classLoader.loadClass("com.android.systemui.doze.PluginAODManager")
             .getDeclaredMethod("setIsDozing", Boolean::class.java, Boolean::class.java)
             .let { xposedModule.hook(it) }
             .intercept { chain ->
+                hiddenViews.forEach { (view, alpha) -> view.transitionAlpha = alpha }
+                hiddenViews.clear()
                 val result = chain.proceed()
-                val host = chain.thisObject.reflect["mDozeServiceHostLazy"]?.reflect?.call("get")
-                val view = host?.reflect?.call("getNotificationPanelView") as? View
-                hiddenView = if (chain.args[0] == true) view else null
-                view?.invalidate()
+                if (chain.args[0] == true) {
+                    val host = chain.thisObject.reflect["mDozeServiceHostLazy"]?.reflect?.call("get")
+                    val view = host?.reflect?.call("getNotificationPanelView") as? ViewGroup
+                    if (view != null) {
+                        for (index in 0 until view.childCount) {
+                            val child = view.getChildAt(index)
+                            if (!scrimViewClass.isInstance(child) && !lightRevealScrimClass.isInstance(child)) {
+                                hiddenViews[child] = child.transitionAlpha
+                                child.transitionAlpha = 0f
+                            }
+                        }
+                    }
+                }
                 result
             }
     }
@@ -104,24 +111,25 @@ object AOD {
 
     context(xposedModule: XposedModule)
     fun removeAODBrightnessLimit() = afterAttachTry {
-        classLoader.loadClass("com.android.systemui.doze.AODScreenBrightness")
-            .getDeclaredMethod("updateDozeBrightness", Int::class.java, Int::class.java, Int::class.java)
+        val resolver = contentResolver
+        val brightnessClass = classLoader.loadClass("com.android.systemui.doze.AODScreenBrightness")
+        val minField = runCatching { brightnessClass.reflect.findField("brightnessMin") }.getOrNull()
+        val maxField = runCatching { brightnessClass.reflect.findField("brightnessMax") }.getOrNull()
+        brightnessClass.getDeclaredMethod("updateDozeBrightness", Int::class.java, Int::class.java, Int::class.java)
             .let { xposedModule.hook(it) }
             .intercept { chain ->
+                val args = chain.args.toTypedArray()
                 try {
-                    val min = runCatching { chain.thisObject.reflect["brightnessMin"] as? Int }.getOrNull() ?: 1
-                    val max = runCatching { chain.thisObject.reflect["brightnessMax"] as? Int }.getOrNull() ?: 255
-                    val resolver = currentApplication()?.contentResolver
-                    val current = resolver?.let { Settings.System.getInt(it, "screen_brightness", -1) } ?: -1
-                    if (current > 0) {
-                        val newArgs = chain.args.toTypedArray()
-                        newArgs[2] = current.coerceIn(min, max)
-                        return@intercept chain.proceed(newArgs)
+                    val current = Settings.System.getInt(resolver, Settings.System.SCREEN_BRIGHTNESS, -1)
+                    if (current >= 0) {
+                        val min = minField?.getInt(chain.thisObject) ?: 1
+                        val max = maxField?.getInt(chain.thisObject) ?: 255
+                        args[2] = current.coerceIn(min, max)
                     }
                 } catch (t: Throwable) {
                     xlog(t)
                 }
-                chain.proceed()
+                chain.proceed(args)
             }
     }
 }

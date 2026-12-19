@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">One UI X</string>
     <string name="xposed_description">Расширение One UI для Samsung</string>
-    <string name="module_disabled_tip">Пожалуйста, включите этот модуль в LSPosed</string>
     <string name="confirm">Подтвердить</string>
     <string name="other">Другое</string>
     <string name="notification">Уведомления</string>
@@ -78,6 +77,8 @@
     <string name="openCalendarWhenTappingDate_title">Открывать календарь при нажатии на дату в панели быстрых настроек</string>
     <string name="openClockWhenTappingTime_title">Открывать часы при нажатии на время в панели быстрых настроек</string>
     <string name="setStatusBarMaxNotificationIcons_title">Макс. число значков уведомлений в строке состояния</string>
+    <string name="showColoredNotificationIcons_title">Показывать цветные значки уведомлений</string>
+    <string name="showColoredNotificationIcons_summary">Использует значки приложений в строке состояния.</string>
     <string name="setQsClockMonospaced_title">Моноширинный шрифт для часов в быстрых настройках</string>
     <string name="showWiFiLinkSpeed_title">Скорость соединения в списке Wi-Fi</string>
     <string name="showWiFiLinkSpeed_summary">Формат: Tx, Rx в Мбит/с</string>
@@ -89,8 +90,9 @@
     <string name="hideGalaxyStoreBenefits_title">Скрыть вкладку «Преимущества»</string>
     <string name="blockGalaxyStoreAds_title">Удалить рекламу в Galaxy Store</string>
     <string name="galaxyStoreRegion_title">SIM-оператор Galaxy Store (MCC+MNC)</string>
-    <string name="galaxyStoreRegion_summary">Введите 5 или 6 цифр, сохраняя начальные нули, затем нажмите «Подтвердить» для сохранения. Оставьте пустым для работы без изменений. Перезапустите Galaxy Store для применения.</string>
-    <string name="galaxyStoreRegion_reference">Справочник кодов стран и операторов (МСЭ)</string>
+    <string name="themeStoreRegion_title">SIM-оператор Galaxy Themes (MCC+MNC)</string>
+    <string name="simOperator_summary">Введите 5 или 6 цифр, сохраняя начальные нули, затем нажмите «Подтвердить» для сохранения. Оставьте пустым для работы без изменений. Перезапустите магазин для применения.</string>
+    <string name="simOperator_reference">Справочник кодов стран и операторов (МСЭ)</string>
     <string name="blockGalaxyStoreAds_summary">Удаление рекламы на заставке, рекомендаций, всплывающих окон и ограничений по возрасту при установке</string>
     <string name="supportAllCameraMenu_title">Показать все меню камеры</string>
     <string name="supportAllCameraMenu_summary">Звук затвора, Auto HDR, Log, Рамка-водяной знак</string>
@@ -131,6 +133,7 @@
     <string name="supportAnyFont_title">Поддержка любых шрифтов</string>
     <string name="setWeatherProviderCN_title">Китайский поставщик погоды (China Weather)</string>
     <string name="supportVoiceCallRecording_title">Запись вызовов</string>
+    <string name="supportVoiceCallRecording_summary">И отключает принудительное оповещение о записи, слышимое обеим сторонам</string>
     <string name="preferRecordingButton_title">Кнопка «Запись» вместо «Добавить вызов» при звонке</string>
     <string name="showMoreBatteryInfo_title">Дополнительная информация о батарее</string>
     <string name="showMoreBatteryInfo_summary">Настройки -> Сведения о телефоне -> Сведения об аккумуляторе</string>
@@ -209,9 +212,8 @@
     <string name="hideScreenshotDetection_title">Скрывать снимки экрана от приложений</string>
     <string name="hideScreenshotDetection_summary">Добавьте выбранные приложения в область действия модуля и перезапустите их. Блокируются уведомления о захвате экрана и распознанных снимках. Снимки видимы при выборе фото; уведомления об обычных фото сохраняются</string>
     <string name="openLiveWallpaperChooser_title">Открыть выбор живых обоев</string>
-    <string name="openLiveWallpaperChooser_summary">Сразу открывает системный выбор живых обоев. Полезно, когда в «Обоях и стиле» нет пункта «Живые обои», как на китайских прошивках</string>
     <string name="disableFlagSecure_summary">Разрешить снимки и запись экрана в защищенных окнах</string>
-        <string name="removeAasaInstallRestriction_title">Снять ограничение установки AASA</string>
+    <string name="removeAasaInstallRestriction_title">Снять ограничение установки AASA</string>
     <string name="removeAasaInstallRestriction_summary">Обойти ограничение установки AASA для некоторых системных приложений</string>
     <string name="backup_config">Резервное копирование</string>
     <string name="restore_config">Восстановить конфиг</string>
@@ -258,9 +260,11 @@
     <string name="networkSpeedRefreshInterval_title">Интервал обновления</string>
     <string name="networkSpeedPaddingEnd_title">Отступ до следующего значка</string>
     <string name="disableLowBatteryDimming_title">Не снижать яркость при низком заряде</string>
-    <string name="disableLowBatteryDimming_summary">Сохранять текущую яркость при заряде 5 % и ниже</string>
+    <string name="disableLowBatteryDimming_summary" formatted="false">Сохранять текущую яркость при заряде 5 % и ниже</string>
     <string name="allowLowBatteryFlashlight_title">Фонарик при низком заряде</string>
-    <string name="allowLowBatteryFlashlight_summary">Работа до 1 % без автоматического отключения из-за низкого заряда. Защита от перегрева сохраняется</string>
+    <string name="allowLowBatteryFlashlight_summary" formatted="false">Работа до 1 % без автоматического отключения из-за низкого заряда. Защита от перегрева сохраняется</string>
     <string name="fixMyFilesNetworkStorage_title">Исправить переход «Сетевого хранилища» в «Моих файлах»</string>
     <string name="fixMyFilesNetworkStorage_summary">Для международной версии «Моих файлов» на китайской прошивке: не даёт «Сетевому хранилищу» перенаправлять на страницу обновления в Galaxy Store. Кэшированная последняя версия приравнивается к установленной</string>
+    <string name="force_stop_app">Остановить %1$s</string>
+    <string name="force_stop_success">%1$s остановлено</string>
 </resources>

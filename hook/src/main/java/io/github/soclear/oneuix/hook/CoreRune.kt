@@ -17,18 +17,10 @@ object CoreRune {
     fun supportAppJumpBlockAndroid() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return
         try {
-            xposedModule.hook(
-                param.classLoader.loadClass("com.android.server.wm.ActivityTaskManagerService")
-                    .getDeclaredConstructor(Context::class.java)
-            ).intercept { chain ->
-                try {
-                    param.classLoader.loadClass("com.samsung.android.rune.CoreRune")
-                        .reflect["SUPPORT_APP_JUMP_BLOCK"] = true
-                } catch (t: Throwable) {
-                    xlog(t)
-                }
-                chain.proceed()
-            }
+            val coreRuneClass = Class.forName(
+                "com.samsung.android.rune.CoreRune", true, param.classLoader
+            )
+            coreRuneClass.reflect["SUPPORT_APP_JUMP_BLOCK"] = true
         } catch (t: Throwable) {
             xlog(t)
         }
@@ -53,16 +45,7 @@ object CoreRune {
                     param.classLoader
                         .loadClass("com.samsung.android.settings.$infix.AppRedirectInterceptionPreferenceController")
                         .getDeclaredMethod("getAvailabilityStatus")
-                ).intercept { chain ->
-                    try {
-                        param.classLoader
-                            .loadClass("com.samsung.android.rune.CoreRune")
-                            .reflect["SUPPORT_APP_JUMP_BLOCK"] = true
-                    } catch (t: Throwable) {
-                        xlog(t)
-                    }
-                    chain.proceed()
-                }
+                ).intercept { 0 }
             } catch (t: Throwable) {
                 xlog(t)
             }

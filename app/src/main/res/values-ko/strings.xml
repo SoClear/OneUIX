@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">One UI X</string>
     <string name="xposed_description">삼성 One UI 확장 모듈</string>
-    <string name="module_disabled_tip">LSPosed에서 이 모듈을 활성화해 주세요</string>
     <string name="confirm">확인</string>
     <string name="other">기타</string>
     <string name="notification">알림</string>
@@ -78,6 +77,8 @@
     <string name="openCalendarWhenTappingDate_title">빠른 설정창의 날짜를 탭하면 캘린더 열기</string>
     <string name="openClockWhenTappingTime_title">빠른 설정창의 시간을 탭하면 시계 열기</string>
     <string name="setStatusBarMaxNotificationIcons_title">상태바 알림 아이콘 최대 개수 수정</string>
+    <string name="showColoredNotificationIcons_title">컬러 알림 아이콘 표시</string>
+    <string name="showColoredNotificationIcons_summary">상태바에 앱 아이콘을 표시합니다.</string>
     <string name="setQsClockMonospaced_title">빠른 설정 시계를 고정폭 폰트로 설정</string>
     <string name="showWiFiLinkSpeed_title">Wi-Fi 목록에 현재 연결 속도 표시</string>
     <string name="showWiFiLinkSpeed_summary">Mbps 단위의 Tx, Rx 형식으로 표시됩니다</string>
@@ -89,8 +90,9 @@
     <string name="hideGalaxyStoreBenefits_title">혜택 탭 숨기기</string>
     <string name="blockGalaxyStoreAds_title">Galaxy Store 광고 제거</string>
     <string name="galaxyStoreRegion_title">Galaxy Store SIM 통신사 코드 (MCC+MNC)</string>
-    <string name="galaxyStoreRegion_summary">앞자리 0을 유지하여 5~6자리 숫자를 입력하고 확인을 눌러 저장하세요. 비워 두면 변경하지 않습니다. 적용하려면 Galaxy Store를 다시 시작하세요.</string>
-    <string name="galaxyStoreRegion_reference">국가 및 통신사 코드 조회 (ITU)</string>
+    <string name="themeStoreRegion_title">Galaxy Themes SIM 통신사 코드 (MCC+MNC)</string>
+    <string name="simOperator_summary">앞자리 0을 유지하여 5~6자리 숫자를 입력하고 확인을 눌러 저장하세요. 비워 두면 변경하지 않습니다. 적용하려면 스토어를 다시 시작하세요.</string>
+    <string name="simOperator_reference">국가 및 통신사 코드 조회 (ITU)</string>
     <string name="blockGalaxyStoreAds_summary">시작 화면(스플래시) 광고, 추천 광고/팝업, 설치 시 연령 제한 팝업을 제거합니다</string>
     <string name="supportAllCameraMenu_title">카메라 모든 메뉴 표시</string>
     <string name="supportAllCameraMenu_summary">셔터음, 자동 HDR, Log 촬영, 프레임 워터마크</string>
@@ -131,6 +133,7 @@
     <string name="supportAnyFont_title">모든 글꼴(외부 폰트) 지원</string>
     <string name="setWeatherProviderCN_title">날씨 제공업체를 중국 날씨(China Weather)로 변경</string>
     <string name="supportVoiceCallRecording_title">통화 녹음 지원</string>
+    <string name="supportVoiceCallRecording_summary">통화 양측에 들리는 강제 녹음 안내 방송을 제거합니다</string>
     <string name="preferRecordingButton_title">통화 화면에서 \'통화 추가\' 대신 \'통화 녹음\' 버튼 우선 표시</string>
     <string name="showMoreBatteryInfo_title">상세 배터리 정보 표시</string>
     <string name="showMoreBatteryInfo_summary">설정 -&gt; 휴대전화 정보 -&gt; 배터리 정보</string>
@@ -209,9 +212,8 @@
     <string name="hideScreenshotDetection_title">앱에서 스크린샷 감지 숨기기</string>
     <string name="hideScreenshotDetection_summary">선택한 앱을 모듈 적용 범위에 추가한 후 다시 시작하세요. 스크린샷 콜백과 스크린샷으로 식별된 변경 알림만 차단합니다. 사진 선택기에서 스크린샷을 볼 수 있으며 일반 사진 알림은 유지됩니다</string>
     <string name="openLiveWallpaperChooser_title">라이브 배경화면 선택기 열기</string>
-    <string name="openLiveWallpaperChooser_summary">시스템 라이브 배경화면 선택기를 바로 엽니다. 중국 ROM처럼 배경화면 및 스타일에 라이브 배경화면 항목이 없을 때 사용하세요</string>
     <string name="disableFlagSecure_summary">보안 창에서 스크린샷 및 화면 녹화 허용</string>
-        <string name="removeAasaInstallRestriction_title">AASA 설치 제한 해제</string>
+    <string name="removeAasaInstallRestriction_title">AASA 설치 제한 해제</string>
     <string name="removeAasaInstallRestriction_summary">일부 시스템 앱에 대한 AASA 정책의 설치 제한 우회</string>
     <string name="backup_config">설정 백업</string>
     <string name="restore_config">설정 복원</string>
@@ -258,9 +260,11 @@
     <string name="networkSpeedRefreshInterval_title">새로고침 간격</string>
     <string name="networkSpeedPaddingEnd_title">다음 아이콘과의 간격</string>
     <string name="disableLowBatteryDimming_title">배터리 부족 시 자동 밝기 감소 방지</string>
-    <string name="disableLowBatteryDimming_summary">배터리가 5% 이하일 때 현재 화면 밝기 유지</string>
+    <string name="disableLowBatteryDimming_summary" formatted="false">배터리가 5% 이하일 때 현재 화면 밝기 유지</string>
     <string name="allowLowBatteryFlashlight_title">배터리 부족 시 손전등 허용</string>
-    <string name="allowLowBatteryFlashlight_summary">배터리 부족으로 자동으로 꺼지지 않고 1%까지 사용합니다. 과열 보호는 유지됩니다</string>
+    <string name="allowLowBatteryFlashlight_summary" formatted="false">배터리 부족으로 자동으로 꺼지지 않고 1%까지 사용합니다. 과열 보호는 유지됩니다</string>
     <string name="fixMyFilesNetworkStorage_title">내 파일 네트워크 저장소 이동 문제 수정</string>
     <string name="fixMyFilesNetworkStorage_summary">중국 ROM에서 국제판 내 파일을 사용할 때 네트워크 저장소를 누르면 Galaxy Store 업데이트 페이지로 이동하는 문제를 막습니다. 캐시된 최신 버전을 설치된 버전과 동일하게 유지합니다</string>
+    <string name="force_stop_app">%1$s 강제 종료</string>
+    <string name="force_stop_success">%1$s 강제 종료됨</string>
 </resources>

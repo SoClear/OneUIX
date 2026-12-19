@@ -55,20 +55,20 @@ fun DetailPaneOther(
             }
         )
         ListItem(
-            headlineContent = { Text(stringResource(R.string.openLiveWallpaperChooser_title)) },
             modifier = Modifier.clickable(role = Role.Button) {
                 runCatching {
                     context.startActivity(Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER))
                 }
             },
-            supportingContent = { Text(stringResource(R.string.openLiveWallpaperChooser_summary)) },
             leadingContent = {
                 Icon(
                     ImageVector.vectorResource(R.drawable.wallpaper_live),
                     stringResource(R.string.openLiveWallpaperChooser_title)
                 )
             }
-        )
+        ) {
+            Text(stringResource(R.string.openLiveWallpaperChooser_title))
+        }
     }
 }
 

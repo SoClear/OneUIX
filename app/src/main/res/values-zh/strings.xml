@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">One UI X</string>
     <string name="xposed_description">三星 One UI 扩展</string>
-    <string name="module_disabled_tip">请在 LSPosed 中启用本模块</string>
     <string name="confirm">确认</string>
     <string name="other">其他</string>
     <string name="notification">通知</string>
@@ -78,6 +77,8 @@
     <string name="openCalendarWhenTappingDate_title">点击快捷设置面板的日期打开日历</string>
     <string name="openClockWhenTappingTime_title">点击快捷设置面板的时间打开时钟</string>
     <string name="setStatusBarMaxNotificationIcons_title">修改状态栏最大通知图标数量</string>
+    <string name="showColoredNotificationIcons_title">显示彩色通知图标</string>
+    <string name="showColoredNotificationIcons_summary">在状态栏显示应用原本的彩色图标。</string>
     <string name="setQsClockMonospaced_title">快捷设置时间设为等宽字体</string>
     <string name="showWiFiLinkSpeed_title">Wi-Fi 列表页显示当前连接速度</string>
     <string name="showWiFiLinkSpeed_summary">格式为 Tx,Rx ，单位为 Mbps</string>
@@ -89,8 +90,9 @@
     <string name="hideGalaxyStoreBenefits_title">隐藏“优惠”标签</string>
     <string name="blockGalaxyStoreAds_title">去除应用商店的广告</string>
     <string name="galaxyStoreRegion_title">应用商店 SIM 运营商代码（MCC+MNC）</string>
-    <string name="galaxyStoreRegion_summary">填写 5 或 6 位数字，保留前导零，点击确认保存；留空不修改。重启应用商店后生效。</string>
-    <string name="galaxyStoreRegion_reference">查询国家和运营商代码（ITU）</string>
+    <string name="themeStoreRegion_title">主题商店 SIM 运营商代码（MCC+MNC）</string>
+    <string name="simOperator_summary">填写 5 或 6 位数字，保留前导零，点击确认保存；留空不修改。重启商店后生效。</string>
+    <string name="simOperator_reference">查询国家和运营商代码（ITU）</string>
     <string name="blockGalaxyStoreAds_summary">去除开屏广告、推荐广告和推荐弹窗，去除安装年龄限制弹窗</string>
     <string name="supportAllCameraMenu_title">显示相机的所有菜单</string>
     <string name="supportAllCameraMenu_summary">快门音、自动 HDR、Log、边框叠加水印</string>
@@ -131,6 +133,7 @@
     <string name="supportAnyFont_title">支持任意字体</string>
     <string name="setWeatherProviderCN_title">天气源设为中国天气</string>
     <string name="supportVoiceCallRecording_title">支持录制通话</string>
+    <string name="supportVoiceCallRecording_summary">并消除通话双方听到的正在录音的强制提示音</string>
     <string name="preferRecordingButton_title">通话界面显示“录音”按钮而不是“添加通话”按钮</string>
     <string name="showMoreBatteryInfo_title">显示更多电池信息</string>
     <string name="showMoreBatteryInfo_summary">设置->关于手机->电池信息</string>
@@ -209,9 +212,8 @@
     <string name="hideScreenshotDetection_title">对应用隐藏截图行为</string>
     <string name="hideScreenshotDetection_summary">将所选应用加入模块作用域并重启应用后生效。屏蔽截图回调与识别到的截图变更通知；仍可查看截图，普通照片通知保留</string>
     <string name="openLiveWallpaperChooser_title">打开动态壁纸选择器</string>
-    <string name="openLiveWallpaperChooser_summary">直接打开系统的动态壁纸选择器。国行系统的壁纸应用里没有动态壁纸入口时，可以用它代替</string>
     <string name="disableFlagSecure_summary">允许在受保护的应用窗口中截屏和录屏</string>
-        <string name="removeAasaInstallRestriction_title">移除AASA安装限制</string>
+    <string name="removeAasaInstallRestriction_title">移除AASA安装限制</string>
     <string name="removeAasaInstallRestriction_summary">破解AASA策略对部分系统应用的安装限制</string>
     <string name="backup_config">备份配置</string>
     <string name="restore_config">恢复配置</string>
@@ -258,9 +260,11 @@
     <string name="networkSpeedRefreshInterval_title">刷新间隔</string>
     <string name="networkSpeedPaddingEnd_title">与下一个图标的间距</string>
     <string name="disableLowBatteryDimming_title">禁用低电量自动调暗</string>
-    <string name="disableLowBatteryDimming_summary">电量不高于 5% 时保持当前屏幕亮度</string>
+    <string name="disableLowBatteryDimming_summary" formatted="false">电量不高于 5% 时保持当前屏幕亮度</string>
     <string name="allowLowBatteryFlashlight_title">允许低电量使用手电筒</string>
-    <string name="allowLowBatteryFlashlight_summary">电量低至 1% 时仍可使用，不因低电量自动关闭；保留过热保护</string>
+    <string name="allowLowBatteryFlashlight_summary" formatted="false">电量低至 1% 时仍可使用，不因低电量自动关闭；保留过热保护</string>
     <string name="fixMyFilesNetworkStorage_title">修复我的文件网络存储跳转</string>
     <string name="fixMyFilesNetworkStorage_summary">适用于国行系统上使用国际版“我的文件”：点击网络存储时不再跳转到应用商店更新页面。让缓存的最新版本与已安装版本保持一致</string>
+    <string name="force_stop_app">强行停止 %1$s</string>
+    <string name="force_stop_success">已强行停止 %1$s</string>
 </resources>
