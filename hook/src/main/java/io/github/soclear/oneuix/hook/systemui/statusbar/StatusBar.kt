@@ -80,11 +80,16 @@ object StatusBar {
         // The initial garden model already contains two zeros, even when the
         // inflated status bar still has padding from its layout resources.
         if (left == 0f && right == 0f) {
-            val gardener = classLoader.loadClass(
-                "com.android.systemui.statusbar.phone.PhoneStatusBarViewController\$gardener\$1"
-            )
-            val needsUpdate = gardener.declaredMethods.single { it.name == "needToUpdatePaddings" }
-            xposedModule.hook(needsUpdate).intercept { true }
+            @SuppressLint("DiscouragedApi")
+            val contentsId = resources.getIdentifier("status_bar_contents", "id", Package.SYSTEMUI)
+            val clazz = classLoader.loadClass("com.android.systemui.statusbar.phone.PhoneStatusBarView")
+            xposedModule.hook(clazz.getDeclaredMethod("onFinishInflate")).intercept { chain ->
+                val result = chain.proceed()
+                (chain.thisObject as View).findViewById<View>(contentsId)?.run {
+                    setPadding(0, paddingTop, 0, paddingBottom)
+                }
+                result
+            }
         }
     }
 
