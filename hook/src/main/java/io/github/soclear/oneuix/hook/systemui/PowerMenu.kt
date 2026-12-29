@@ -27,18 +27,35 @@ import io.github.soclear.oneuix.hook.util.reflect
 import io.github.soclear.oneuix.hook.util.xlog
 import io.github.soclear.oneuix.common.R as CommonR
 
+private val centerViewTypes = listOf(
+    ViewType.CENTER_ICON_1P_VIEW,
+    ViewType.CENTER_ICON_2P_VIEW,
+    ViewType.CENTER_ICON_3P_VIEW,
+    ViewType.CENTER_ICON_4P_VIEW,
+    ViewType.CENTER_ICON_5P_VIEW,
+    ViewType.CENTER_ICON_6P_VIEW,
+    ViewType.CENTER_ICON_7P_VIEW,
+    ViewType.CENTER_ICON_8P_VIEW,
+)
+
+/**
+ * Actions with a dedicated Samsung layout keep their native [ViewType] instead
+ * of being forced into a center-icon grid slot. [centerIndex] is the position
+ * among center-grid actions only, so dedicated actions must not consume it.
+ */
+internal fun powerMenuViewType(actionName: String, centerIndex: Int): ViewType =
+    when (actionName) {
+        PowerMenuAction.SIDE_KEY_SETTINGS -> ViewType.KEY_SETTINGS_VIEW
+        PowerMenuAction.FORCE_RESTART_MESSAGE -> ViewType.BOTTOM_FORCE_RESTART_MSG_VIEW
+        else -> centerViewTypes.getOrElse(centerIndex) { ViewType.CENTER_ICON_CUSTOM_VIEW }
+    }
+
+internal fun usesCenterSlot(actionName: String): Boolean =
+    actionName != PowerMenuAction.SIDE_KEY_SETTINGS &&
+        actionName != PowerMenuAction.FORCE_RESTART_MESSAGE
+
 object PowerMenu {
     private var installed = false
-    private val centerViewTypes = listOf(
-        ViewType.CENTER_ICON_1P_VIEW,
-        ViewType.CENTER_ICON_2P_VIEW,
-        ViewType.CENTER_ICON_3P_VIEW,
-        ViewType.CENTER_ICON_4P_VIEW,
-        ViewType.CENTER_ICON_5P_VIEW,
-        ViewType.CENTER_ICON_6P_VIEW,
-        ViewType.CENTER_ICON_7P_VIEW,
-        ViewType.CENTER_ICON_8P_VIEW,
-    )
 
     private class CustomActionSpec(
         @param:DrawableRes val icon: Int,
@@ -89,14 +106,15 @@ object PowerMenu {
                 }
 
                 PowerMenuAction.DEFAULT_ORDER.forEach(presenter::clearActions)
-                visibleActions.forEachIndexed { index, action ->
+                var centerIndex = 0
+                visibleActions.forEach { action ->
                     runCatching {
                         val model = customActions[action.name]?.let { spec ->
                             CustomActionViewModel(presenter, moduleResources, action.name, spec)
                         } ?: createSystemAction(presenter, action.name)
-                        model.getActionInfo().viewType = centerViewTypes.getOrElse(index) {
-                            ViewType.CENTER_ICON_CUSTOM_VIEW
-                        }
+                        model.getActionInfo().viewType =
+                            powerMenuViewType(action.name, centerIndex)
+                        if (usesCenterSlot(action.name)) centerIndex++
                         presenter.addAction(model)
                     }.onFailure {
                         xlog(it)
