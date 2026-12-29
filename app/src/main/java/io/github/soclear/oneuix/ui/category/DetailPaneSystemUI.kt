@@ -56,6 +56,7 @@ private const val ESIM_ADAPTER_SIM_BOTH = 2
 fun DetailPaneSystemUI(
     uiState: Preference.SystemUI,
     onEvent: (SystemUIEvent) -> Unit,
+    onNavigateToColoredNotificationIconApps: () -> Unit,
     onNavigateToAppPicker: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToNetworkSpeed: () -> Unit = {}
@@ -472,7 +473,16 @@ fun DetailPaneSystemUI(
         SwitchItem(
             icon = ImageVector.vectorResource(id = R.drawable.notifications),
             title = stringResource(id = R.string.showColoredNotificationIcons_title),
-            summary = stringResource(id = R.string.showColoredNotificationIcons_summary),
+            summary = with(uiState.statusBar) {
+                val count = coloredNotificationIconPackages.size
+                when {
+                    coloredNotificationIconsSelectedOnly -> "${stringResource(R.string.app_picker_selected_only)} ($count)"
+                    count > 0 -> "${stringResource(R.string.app_picker_exclude_selected)} ($count)"
+                    else -> stringResource(R.string.showColoredNotificationIcons_summary)
+                }
+            },
+            clickable = true,
+            onClick = onNavigateToColoredNotificationIconApps,
             checked = uiState.statusBar.showColoredNotificationIcons,
             onCheckedChange = {
                 onEvent(SystemUIEvent.StatusBar.ShowColoredNotificationIcons(it))
@@ -1138,6 +1148,12 @@ sealed interface SystemUIEvent {
         value class ShowColoredNotificationIcons(val value: Boolean) : StatusBar
 
         @JvmInline
+        value class ColoredNotificationIconPackages(val value: Set<String>) : StatusBar
+
+        @JvmInline
+        value class ColoredNotificationIconsSelectedOnly(val value: Boolean) : StatusBar
+
+        @JvmInline
         value class SetCustomCarrierName(val value: Boolean) : StatusBar
 
         @JvmInline
@@ -1576,6 +1592,18 @@ private fun SettingViewModel.onStatusBarEvent(event: SystemUIEvent.StatusBar) {
                     )
                 )
             }
+
+            is SystemUIEvent.StatusBar.ColoredNotificationIconPackages -> preference.copy(
+                systemUI = preference.systemUI.copy(
+                    statusBar = preference.systemUI.statusBar.copy(coloredNotificationIconPackages = event.value)
+                )
+            )
+
+            is SystemUIEvent.StatusBar.ColoredNotificationIconsSelectedOnly -> preference.copy(
+                systemUI = preference.systemUI.copy(
+                    statusBar = preference.systemUI.statusBar.copy(coloredNotificationIconsSelectedOnly = event.value)
+                )
+            )
 
             is SystemUIEvent.StatusBar.SetCustomCarrierName -> {
                 preference.copy(

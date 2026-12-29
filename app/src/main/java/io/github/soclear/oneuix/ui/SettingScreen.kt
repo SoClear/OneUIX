@@ -168,6 +168,9 @@ fun SettingScreen(viewModel: SettingViewModel, modifier: Modifier = Modifier) {
                         Category.SystemUI -> DetailPaneSystemUI(
                             uiState = preference.systemUI,
                             onEvent = viewModel::onSystemUIEvent,
+                            onNavigateToColoredNotificationIconApps = {
+                                navigateToExtra(SettingDestination.Extra.ColoredNotificationIconApps)
+                            },
                             onNavigateToAppPicker = {
                                 navigateToExtra(SettingDestination.Extra.HideOngoingActivityMediaApps)
                             },
@@ -328,6 +331,18 @@ fun SettingScreen(viewModel: SettingViewModel, modifier: Modifier = Modifier) {
                     SettingDestination.Extra.NetworkSpeed -> ExtraPaneNetworkSpeed(
                         uiState = preference.systemUI,
                         onEvent = viewModel::onSystemUIEvent,
+                        onBack = onBack
+                    )
+
+                    SettingDestination.Extra.ColoredNotificationIconApps -> AppPicker(
+                        selectedPackages = preference.systemUI.statusBar.coloredNotificationIconPackages,
+                        onSelectionChange = {
+                            viewModel.onSystemUIEvent(SystemUIEvent.StatusBar.ColoredNotificationIconPackages(it))
+                        },
+                        selectedOnly = preference.systemUI.statusBar.coloredNotificationIconsSelectedOnly,
+                        onSelectedOnlyChange = {
+                            viewModel.onSystemUIEvent(SystemUIEvent.StatusBar.ColoredNotificationIconsSelectedOnly(it))
+                        },
                         onBack = onBack
                     )
 

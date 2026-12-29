@@ -80,7 +80,7 @@
     <string name="openClockWhenTappingTime_title">Ouvrir l\'horloge en appuyant sur l\'heure (Paramètres rapides)</string>
     <string name="setStatusBarMaxNotificationIcons_title">Modifier le nombre maximum d\'icônes de notification (Barre d\'état)</string>
     <string name="showColoredNotificationIcons_title">Afficher les icônes de notification en couleur</string>
-    <string name="showColoredNotificationIcons_summary">Utilise les icônes des applications dans la barre d\'état.</string>
+    <string name="showColoredNotificationIcons_summary">Utiliser les icônes des applications dans la barre d\'état. Appuyez pour choisir les applications.</string>
     <string name="setQsClockMonospaced_title">Police à espacement fixe pour l\'heure des paramètres rapides</string>
     <string name="showWiFiLinkSpeed_title">Afficher la vitesse de connexion actuelle dans la liste Wi-Fi</string>
     <string name="showWiFiLinkSpeed_summary">Format : Tx,Rx, en Mbps</string>
@@ -106,6 +106,8 @@
     <string name="hideOngoingActivityMedia_title">Masquer l\'activité en cours des applications multimédias</string>
     <string name="hideOngoingActivityMedia_summary">Masquer la pastille d\'activité en cours dans la barre d\'état et la carte de notification multimédia lors de la lecture de musique en arrière-plan</string>
     <string name="app_picker_title">Sélectionner des applications</string>
+    <string name="app_picker_exclude_selected">Sauf la sélection</string>
+    <string name="app_picker_selected_only">Sélection uniquement</string>
     <string name="app_picker_search_hint">Rechercher un nom ou un package</string>
     <string name="app_picker_selected_count">Applications sélectionnées : %1$d</string>
     <string name="app_picker_empty">Aucune application correspondante</string>

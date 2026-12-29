@@ -383,7 +383,10 @@ class Main : XposedModule() {
                 }
 
                 if (preference.systemUI.statusBar.showColoredNotificationIcons) {
-                    StatusBar.showColoredNotificationIcons()
+                    StatusBar.showColoredNotificationIcons(
+                        packages = preference.systemUI.statusBar.coloredNotificationIconPackages,
+                        selectedOnly = preference.systemUI.statusBar.coloredNotificationIconsSelectedOnly
+                    )
                 }
 
                 if (preference.systemUI.statusBar.setCustomCarrierName) {

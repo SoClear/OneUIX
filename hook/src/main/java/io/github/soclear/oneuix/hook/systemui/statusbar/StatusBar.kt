@@ -540,7 +540,7 @@ object StatusBar {
 
     @SuppressLint("DiscouragedApi")
     context(xposedModule: XposedModule)
-    fun showColoredNotificationIcons() = afterAttachTry {
+    fun showColoredNotificationIcons(packages: Set<String>, selectedOnly: Boolean) = afterAttachTry {
         class ColoredNotificationIcon(icon: Drawable, private val size: Int) : DrawableWrapper(icon) {
             override fun getIntrinsicWidth() = size
             override fun getIntrinsicHeight() = size
@@ -560,6 +560,8 @@ object StatusBar {
             if ((view.parent as? View)?.id != containerId) return@intercept chain.proceed()
             val notification = view.reflect.getAs<StatusBarNotification>("mNotification")
                 ?: return@intercept chain.proceed()
+            val selected = notification.packageName in packages
+            if (selected != selectedOnly) return@intercept chain.proceed()
             val app = notification.reflect.call("getPackageContext", view.context) as? Context
                 ?: return@intercept chain.proceed()
             val info = app.applicationInfo

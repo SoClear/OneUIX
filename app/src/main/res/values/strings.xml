@@ -80,7 +80,7 @@
     <string name="openClockWhenTappingTime_title">Open Clock when tapping the time in QS panel</string>
     <string name="setStatusBarMaxNotificationIcons_title">Modify maximum number of notification icons in status bar</string>
     <string name="showColoredNotificationIcons_title">Show colored notification icons</string>
-    <string name="showColoredNotificationIcons_summary">Use app icons in the status bar.</string>
+    <string name="showColoredNotificationIcons_summary">Use app icons in the status bar. Tap to choose apps.</string>
     <string name="setQsClockMonospaced_title">Set Quick Settings clock to monospaced font</string>
     <string name="showWiFiLinkSpeed_title">Show current link speed in Wi-Fi list</string>
     <string name="showWiFiLinkSpeed_summary">Format is Tx, Rx in Mbps</string>
@@ -106,6 +106,8 @@
     <string name="hideOngoingActivityMedia_title">Hide ongoing activity for media apps</string>
     <string name="hideOngoingActivityMedia_summary">Hide the ongoing activity chip in status bar and media notification card in notification shade when playing music in the background</string>
     <string name="app_picker_title">Select apps</string>
+    <string name="app_picker_exclude_selected">Exclude selected</string>
+    <string name="app_picker_selected_only">Selected only</string>
     <string name="app_picker_search_hint">Search app name or package name</string>
     <string name="app_picker_selected_count">Selected apps: %1$d</string>
     <string name="app_picker_empty">No matching apps</string>

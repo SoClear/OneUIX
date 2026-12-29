@@ -21,6 +21,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -60,6 +63,8 @@ fun AppPicker(
     singleSelection: Boolean = false,
     launchableOnly: Boolean = false,
     excludedPackages: Set<String> = emptySet(),
+    selectedOnly: Boolean = false,
+    onSelectedOnlyChange: ((Boolean) -> Unit)? = null,
 ) {
     val packageManager = LocalContext.current.applicationContext.packageManager
     var query by rememberSaveable { mutableStateOf("") }
@@ -104,6 +109,19 @@ fun AppPicker(
             modifier = Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            if (onSelectedOnlyChange != null) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    val modes = listOf(R.string.app_picker_exclude_selected, R.string.app_picker_selected_only)
+                    modes.forEachIndexed { index, label ->
+                        val only = index == 1
+                        SegmentedButton(
+                            selected = selectedOnly == only,
+                            onClick = { onSelectedOnlyChange(only) },
+                            shape = SegmentedButtonDefaults.itemShape(index, modes.size)
+                        ) { Text(stringResource(label)) }
+                    }
+                }
+            }
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },

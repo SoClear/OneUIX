@@ -80,7 +80,7 @@
     <string name="openClockWhenTappingTime_title">点击快捷设置面板的时间打开时钟</string>
     <string name="setStatusBarMaxNotificationIcons_title">修改状态栏最大通知图标数量</string>
     <string name="showColoredNotificationIcons_title">显示彩色通知图标</string>
-    <string name="showColoredNotificationIcons_summary">在状态栏显示应用原本的彩色图标。</string>
+    <string name="showColoredNotificationIcons_summary">在状态栏显示应用图标。点按可选择生效的应用。</string>
     <string name="setQsClockMonospaced_title">快捷设置时间设为等宽字体</string>
     <string name="showWiFiLinkSpeed_title">Wi-Fi 列表页显示当前连接速度</string>
     <string name="showWiFiLinkSpeed_summary">格式为 Tx,Rx ，单位为 Mbps</string>
@@ -106,6 +106,8 @@
     <string name="hideOngoingActivityMedia_title">隐藏音乐应用的实时活动</string>
     <string name="hideOngoingActivityMedia_summary">后台播放音乐时，隐藏状态栏实时活动胶囊和通知栏媒体通知卡片</string>
     <string name="app_picker_title">选择应用</string>
+    <string name="app_picker_exclude_selected">排除所选应用</string>
+    <string name="app_picker_selected_only">仅限所选应用</string>
     <string name="app_picker_search_hint">搜索应用名或包名</string>
     <string name="app_picker_selected_count">已选择 %1$d 个应用</string>
     <string name="app_picker_empty">没有匹配的应用</string>
