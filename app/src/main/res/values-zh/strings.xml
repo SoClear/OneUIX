@@ -167,6 +167,8 @@
     <string name="hideAODChargingInfo_title">隐藏息屏提醒的充电信息</string>
     <string name="aodLockSupportLunar_title">息屏提醒显示中国农历</string>
     <string name="enableChineseHolidayDisplay_title">日历中显示中国节假日</string>
+    <string name="enableWorkdayAlarm_title">启用工作日闹钟</string>
+    <string name="enableWorkdayAlarm_summary">在闹钟编辑页显示工作日选项，按三星日历中的中国节假日和调休安排响铃。</string>
     <string name="supportBlockMessage_title">支持拦截短信</string>
     <string name="unlockRcs_title">解除 RCS 限制</string>
     <string name="unlockRcs_summary">显示聊天设置，绕过本地 RCS 支持检查。仍需运营商提供 RCS 服务，修改后请重启三星信息。</string>

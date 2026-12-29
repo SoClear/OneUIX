@@ -26,6 +26,7 @@ import io.github.soclear.oneuix.ui.category.DetailPaneBrowser
 import io.github.soclear.oneuix.ui.category.DetailPaneCalendar
 import io.github.soclear.oneuix.ui.category.DetailPaneCall
 import io.github.soclear.oneuix.ui.category.DetailPaneCamera
+import io.github.soclear.oneuix.ui.category.DetailPaneClock
 import io.github.soclear.oneuix.ui.category.DetailPaneDualApp
 import io.github.soclear.oneuix.ui.category.DetailPaneGalaxyStore
 import io.github.soclear.oneuix.ui.category.DetailPaneMyFiles
@@ -58,6 +59,7 @@ import io.github.soclear.oneuix.ui.category.onBrowserEvent
 import io.github.soclear.oneuix.ui.category.onCalendarEvent
 import io.github.soclear.oneuix.ui.category.onCallEvent
 import io.github.soclear.oneuix.ui.category.onCameraEvent
+import io.github.soclear.oneuix.ui.category.onClockEvent
 import io.github.soclear.oneuix.ui.category.onDualAppEvent
 import io.github.soclear.oneuix.ui.category.onGalaxyStoreEvent
 import io.github.soclear.oneuix.ui.category.onMyFilesEvent
@@ -202,6 +204,11 @@ fun SettingScreen(viewModel: SettingViewModel, modifier: Modifier = Modifier) {
                         Category.Calendar -> DetailPaneCalendar(
                             uiState = preference.other,
                             onEvent = viewModel::onCalendarEvent
+                        )
+
+                        Category.Clock -> DetailPaneClock(
+                            uiState = preference.other,
+                            onEvent = viewModel::onClockEvent
                         )
 
                         Category.DualApp -> DetailPaneDualApp(

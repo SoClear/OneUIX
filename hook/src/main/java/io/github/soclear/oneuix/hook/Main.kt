@@ -78,6 +78,12 @@ class Main : XposedModule() {
                 )
             }
 
+            Package.CLOCK -> {
+                if (preference.other.enableWorkdayAlarm) {
+                    Clock.enableWorkdayAlarm()
+                }
+            }
+
             Package.DIALER -> {
                 if (preference.call.supportVoiceCallRecording) {
                     Call.supportVoiceCallRecording(

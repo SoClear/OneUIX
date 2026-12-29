@@ -231,6 +231,7 @@ data class Preference(
         val hideVideoEditorStudio: Boolean = false,
         val supportAllNotesFeatures: Boolean = true,
         val enableChineseHolidayDisplay: Boolean = false,
+        val enableWorkdayAlarm: Boolean = false,
         val supportBlockMessage: Boolean = true,
         val unlockRcs: Boolean = false,
         val setThemeTrialNeverExpired: Boolean = true,

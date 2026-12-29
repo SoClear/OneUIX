@@ -167,6 +167,8 @@
     <string name="hideAODChargingInfo_title">Masquer les informations de charge sur l\'AOD</string>
     <string name="aodLockSupportLunar_title">Afficher le calendrier lunaire chinois sur l\'AOD</string>
     <string name="enableChineseHolidayDisplay_title">Afficher les jours fériés chinois dans le calendrier</string>
+    <string name="enableWorkdayAlarm_title">Activer les alarmes des jours travaillés</string>
+    <string name="enableWorkdayAlarm_summary">Afficher cette option dans Horloge pour tenir compte des jours fériés et des jours de travail compensatoires en Chine selon Samsung Calendar.</string>
     <string name="supportBlockMessage_title">Prendre en charge le blocage des SMS</string>
     <string name="unlockRcs_title">Débloquer RCS</string>
     <string name="unlockRcs_summary">Afficher les paramètres de chat et contourner les vérifications locales de prise en charge RCS. Le service RCS de votre opérateur reste nécessaire. Redémarrez Samsung Messages après toute modification.</string>

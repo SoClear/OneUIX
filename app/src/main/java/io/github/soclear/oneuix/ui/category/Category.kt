@@ -11,6 +11,7 @@ enum class Category(val packageName: String) {
     Bixby(Package.BIXBY_AGENT),
     Browser(Package.BROWSER),
     Calendar(Package.CALENDAR),
+    Clock(Package.CLOCK),
     DualApp(Package.DUAL_APP),
     Gallery(Package.GALLERY),
     GalaxyStore(Package.STORE),

@@ -167,6 +167,8 @@
     <string name="hideAODChargingInfo_title">Hide AOD charging information</string>
     <string name="aodLockSupportLunar_title">Show Chinese Lunar calendar on AOD/Lock screen</string>
     <string name="enableChineseHolidayDisplay_title">Show Chinese holidays in Calendar</string>
+    <string name="enableWorkdayAlarm_title">Enable workday alarms</string>
+    <string name="enableWorkdayAlarm_summary">Show the workday option in Clock. Alarms follow the holiday and make-up workday schedule for China in Samsung Calendar.</string>
     <string name="supportBlockMessage_title">Support message blocking</string>
     <string name="unlockRcs_title">Unlock RCS</string>
     <string name="unlockRcs_summary">Show chat settings and bypass local RCS support checks. Carrier RCS service is still required. Restart Samsung Messages after changing this option.</string>

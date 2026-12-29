@@ -40,7 +40,7 @@ fun ColumnScope.ForceStopApp(
         onClick = {
             runCatching {
                 val command = packageNames.joinToString("; ") { packageName ->
-                    if (packageName == Package.SYSTEMUI) {
+                    if (packageName == Package.SYSTEMUI || packageName == Package.CLOCK) {
                         "killall $packageName"
                     } else {
                         "am force-stop --user current $packageName"
