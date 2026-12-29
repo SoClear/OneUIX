@@ -7,6 +7,9 @@ data class PowerMenuAction(
     val name: String,
     val visible: Boolean = true,
 ) {
+    val isCenterIcon: Boolean
+        get() = name != SIDE_KEY_SETTINGS && name != FORCE_RESTART_MESSAGE
+
     companion object {
         const val POWER = "power"
         const val DATA_MODE = "data_mode"

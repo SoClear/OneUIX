@@ -89,13 +89,16 @@ object PowerMenu {
                 }
 
                 PowerMenuAction.DEFAULT_ORDER.forEach(presenter::clearActions)
-                visibleActions.forEachIndexed { index, action ->
+                var centerIndex = 0
+                visibleActions.forEach { action ->
                     runCatching {
                         val model = customActions[action.name]?.let { spec ->
                             CustomActionViewModel(presenter, moduleResources, action.name, spec)
                         } ?: createSystemAction(presenter, action.name)
-                        model.getActionInfo().viewType = centerViewTypes.getOrElse(index) {
-                            ViewType.CENTER_ICON_CUSTOM_VIEW
+                        if (action.isCenterIcon) {
+                            model.getActionInfo().viewType = centerViewTypes.getOrElse(centerIndex++) {
+                                ViewType.CENTER_ICON_CUSTOM_VIEW
+                            }
                         }
                         presenter.addAction(model)
                     }.onFailure {

@@ -980,9 +980,21 @@ private fun PowerMenuActionEditor(
     onActionsChange: (List<PowerMenuAction>) -> Unit,
 ) {
     val normalizedActions = PowerMenuAction.normalize(actions)
+    val (centerActions, fixedActions) = normalizedActions.partition { it.isCenterIcon }
+
+    fun move(fromIndex: Int, toIndex: Int) {
+        val reordered = centerActions.toMutableList()
+        reordered.add(toIndex, reordered.removeAt(fromIndex))
+        onActionsChange(reordered + fixedActions)
+    }
+
+    fun setVisible(action: PowerMenuAction, visible: Boolean) {
+        onActionsChange(normalizedActions.map { if (it == action) it.copy(visible = visible) else it })
+    }
+
     Column {
-        normalizedActions.forEachIndexed { index, action ->
-            val visiblePosition = normalizedActions.take(index + 1).count { it.visible }
+        centerActions.forEachIndexed { index, action ->
+            val visiblePosition = centerActions.take(index + 1).count { it.visible }
             ListItem(
                 supportingContent = {
                     Text(
@@ -1000,31 +1012,21 @@ private fun PowerMenuActionEditor(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Button(
                             enabled = index > 0,
-                            onClick = {
-                                onActionsChange(normalizedActions.move(index, index - 1))
-                            }
+                            onClick = { move(index, index - 1) }
                         ) {
                             Text(text = stringResource(id = R.string.moveUp))
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
-                            enabled = index < normalizedActions.lastIndex,
-                            onClick = {
-                                onActionsChange(normalizedActions.move(index, index + 1))
-                            }
+                            enabled = index < centerActions.lastIndex,
+                            onClick = { move(index, index + 1) }
                         ) {
                             Text(text = stringResource(id = R.string.moveDown))
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Switch(
                             checked = action.visible,
-                            onCheckedChange = { visible ->
-                                onActionsChange(
-                                    normalizedActions.mapIndexed { actionIndex, item ->
-                                        if (actionIndex == index) item.copy(visible = visible) else item
-                                    }
-                                )
-                            }
+                            onCheckedChange = { setVisible(action, it) }
                         )
                     }
                 }
@@ -1032,13 +1034,15 @@ private fun PowerMenuActionEditor(
                 Text(text = stringResource(id = powerMenuActionTitle(action.name)))
             }
         }
+        fixedActions.forEach { action ->
+            SwitchItem(
+                title = stringResource(id = powerMenuActionTitle(action.name)),
+                checked = action.visible,
+                onCheckedChange = { setVisible(action, it) }
+            )
+        }
     }
 }
-
-private fun List<PowerMenuAction>.move(fromIndex: Int, toIndex: Int): List<PowerMenuAction> =
-    toMutableList().apply {
-        add(toIndex, removeAt(fromIndex))
-    }
 
 @StringRes
 private fun powerMenuActionTitle(actionName: String): Int = when (actionName) {
